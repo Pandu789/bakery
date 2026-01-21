@@ -3,8 +3,62 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Menu & Produk - Bite Bakery</title>
-    
+    <title>Menu & Harga Bite Bakery - Roti Artisan & Kue Premium</title>
+    <meta name="description" content="Daftar menu lengkap Bite Bakery Malang. Tersedia Sourdough, Croissant, Red Velvet, dan aneka kopi. Pesan online via WhatsApp.">
+    <meta name="keywords" content="menu bite bakery, harga roti sourdough, jual croissant malang, harga kue ulang tahun, daftar menu bakery">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.bitebakery.com/products.html">
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.bitebakery.com/products.html">
+    <meta property="og:title" content="Menu Bite Bakery - Temukan Favoritmu">
+    <meta property="og:description" content="Lihat daftar menu lengkap dan harga terbaru dari Bite Bakery.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=1200">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Product",
+            "name": "Sourdough Klasik",
+            "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff",
+            "description": "Roti sourdough fermentasi 24 jam dengan kulit renyah.",
+            "offers": {
+              "@type": "Offer",
+              "price": "25000",
+              "priceCurrency": "IDR",
+              "availability": "https://schema.org/InStock"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Product",
+            "name": "Red Velvet Slice",
+            "image": "https://images.unsplash.com/photo-1616541823729-00fe0aacd32c",
+            "offers": {
+              "@type": "Offer",
+              "price": "35000",
+              "priceCurrency": "IDR"
+            }
+          }
+        }
+      ]
+    }
+    </script>
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
@@ -63,27 +117,22 @@
             transform: translateY(-2px);
         }
 
-        .btn-primary-custom {
-            background-color: var(--color-primary);
-            border: none; color: white; padding: 10px 20px;
-            border-radius: 0; text-transform: uppercase;
-            font-size: 0.8rem; font-weight: 700; transition: all 0.3s;
-        }
-        .btn-primary-custom:hover { background-color: #a8462e; color: white; }
-
         /* Navbar */
         .navbar { border-bottom: 1px solid rgba(0,0,0,0.1); background-color: var(--color-bg); }
         .navbar-brand { background-color: var(--color-primary); color: white !important; padding: 5px 10px; font-weight: bold; }
+        .nav-link { color: var(--color-dark) !important; margin: 0 10px; position: relative; transition: color 0.3s; }
+        .nav-link:hover, .nav-link.active { color: var(--color-primary) !important; }
 
         /* --- STYLE KHUSUS HALAMAN PRODUK --- */
         .page-header { padding: 120px 0 60px; text-align: center; }
 
         /* Search & Filter Bar */
         .search-bar-container {
-            background: white; padding: 20px; border-radius: 50px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.05); max-width: 800px; margin: 0 auto 50px;
+            background: white; padding: 15px 25px; border-radius: 50px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05); max-width: 600px; margin: 0 auto 30px;
+            display: flex; align-items: center;
         }
-        .search-input { border: none; background: transparent; padding: 10px; width: 100%; }
+        .search-input { border: none; background: transparent; padding: 10px; width: 100%; font-family: 'Manrope', sans-serif; }
         .search-input:focus { outline: none; }
         
         .category-btn {
@@ -131,10 +180,9 @@
             <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
                 <ul class="navbar-nav text-uppercase small fw-bold">
                     <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
-                    <li class="nav-item"><a class="nav-link text-primary-custom" href="products.html">Produk</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="products.html">Produk</a></li>
                     <li class="nav-item"><a class="nav-link" href="about.html">Tentang</a></li>
                     <li class="nav-item"><a class="nav-link" href="gallery.html">Galeri</a></li>
-                    <li class="nav-item"><a class="nav-link" href="index.html#reviews">Ulasan</a></li>
                     <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
                 </ul>
             </div>
@@ -154,7 +202,10 @@
     </section>
 
     <div class="container">
-       
+        <div class="search-bar-container">
+            <i class="bi bi-search text-muted me-2"></i>
+            <input type="text" id="searchInput" class="search-input" placeholder="Cari nama kue atau roti...">
+        </div>
 
         <div class="text-center mb-5" id="categoryFilters">
             <button class="category-btn active" onclick="filterCategory('all')">Semua</button>
@@ -173,7 +224,10 @@
                     <div class="card product-card-full">
                         <div class="product-badge">Best Seller</div>
                         <div class="product-img-box">
-                            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=400&h=400&fit=crop" alt="Sourdough">
+                            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=400&h=400&fit=crop" 
+                                 width="400" height="400" 
+                                 loading="eager"
+                                 alt="Sourdough Bread">
                             <div class="quick-view-overlay">
                                 <button class="btn btn-light rounded-pill shadow-sm btn-sm" onclick="showDetail('Sourdough Klasik', '25.000', 'Roti sourdough fermentasi 24 jam dengan kulit renyah dan tekstur dalam yang lembut.', 'https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=400&h=400&fit=crop')">Lihat Detail</button>
                             </div>
@@ -192,7 +246,10 @@
                 <div class="col-md-6 col-lg-3 product-item" data-category="kue" data-name="Red Velvet Cake">
                     <div class="card product-card-full">
                         <div class="product-img-box">
-                            <img src="https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?q=80&w=400&h=400&fit=crop" alt="Cake">
+                            <img src="https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?q=80&w=400&h=400&fit=crop" 
+                                 width="400" height="400" 
+                                 loading="eager"
+                                 alt="Red Velvet Cake">
                             <div class="quick-view-overlay">
                                 <button class="btn btn-light rounded-pill shadow-sm btn-sm" onclick="showDetail('Red Velvet Slice', '35.000', 'Potongan kue red velvet lembut dengan frosting keju krim yang melimpah.', 'https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?q=80&w=400&h=400&fit=crop')">Lihat Detail</button>
                             </div>
@@ -212,7 +269,10 @@
                     <div class="card product-card-full">
                         <div class="product-badge bg-primary-custom">Baru</div>
                         <div class="product-img-box">
-                            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=400&h=400&fit=crop" alt="Croissant">
+                            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=400&h=400&fit=crop" 
+                                 width="400" height="400" 
+                                 loading="eager"
+                                 alt="Croissant Butter">
                             <div class="quick-view-overlay">
                                 <button class="btn btn-light rounded-pill shadow-sm btn-sm" onclick="showDetail('Butter Croissant', '18.000', 'Croissant mentega Prancis asli dengan lapisan yang renyah dan bagian dalam yang lembut.', 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=400&h=400&fit=crop')">Lihat Detail</button>
                             </div>
@@ -231,7 +291,10 @@
                 <div class="col-md-6 col-lg-3 product-item" data-category="minuman" data-name="Iced Latte">
                     <div class="card product-card-full">
                         <div class="product-img-box">
-                            <img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?q=80&w=400&h=400&fit=crop" alt="Latte">
+                            <img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?q=80&w=400&h=400&fit=crop" 
+                                 width="400" height="400" 
+                                 loading="lazy"
+                                 alt="Iced Latte">
                             <div class="quick-view-overlay">
                                 <button class="btn btn-light rounded-pill shadow-sm btn-sm" onclick="showDetail('Iced Coffee Latte', '22.000', 'Espresso house blend kami dicampur dengan susu segar dan es.', 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?q=80&w=400&h=400&fit=crop')">Lihat Detail</button>
                             </div>
@@ -250,7 +313,10 @@
                 <div class="col-md-6 col-lg-3 product-item" data-category="kue" data-name="Choco Cookies">
                     <div class="card product-card-full">
                         <div class="product-img-box">
-                            <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?q=80&w=400&h=400&fit=crop" alt="Cookies">
+                            <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?q=80&w=400&h=400&fit=crop" 
+                                 width="400" height="400" 
+                                 loading="lazy"
+                                 alt="Cookies">
                             <div class="quick-view-overlay">
                                 <button class="btn btn-light rounded-pill shadow-sm btn-sm" onclick="showDetail('Soft Choco Cookie', '15.000', 'Kukis cokelat lumer dengan potongan dark chocolate premium.', 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?q=80&w=400&h=400&fit=crop')">Lihat Detail</button>
                             </div>
@@ -269,7 +335,10 @@
                 <div class="col-md-6 col-lg-3 product-item" data-category="roti" data-name="Baguette">
                     <div class="card product-card-full">
                         <div class="product-img-box">
-                            <img src="https://images.unsplash.com/photo-1597079910443-60c43fc4f752?q=80&w=400&h=400&fit=crop" alt="Baguette">
+                            <img src="https://images.unsplash.com/photo-1597079910443-60c43fc4f752?q=80&w=400&h=400&fit=crop" 
+                                 width="400" height="400" 
+                                 loading="lazy"
+                                 alt="Baguette">
                             <div class="quick-view-overlay">
                                 <button class="btn btn-light rounded-pill shadow-sm btn-sm" onclick="showDetail('French Baguette', '20.000', 'Roti tongkat khas Prancis, cocok untuk teman sup atau sandwich.', 'https://images.unsplash.com/photo-1597079910443-60c43fc4f752?q=80&w=400&h=400&fit=crop')">Lihat Detail</button>
                             </div>
@@ -285,10 +354,13 @@
                     </div>
                 </div>
 
-                 <div class="col-md-6 col-lg-3 product-item" data-category="pastry" data-name="Donat">
+                <div class="col-md-6 col-lg-3 product-item" data-category="pastry" data-name="Donat">
                     <div class="card product-card-full">
                         <div class="product-img-box">
-                            <img src="https://images.unsplash.com/photo-1551024601-564d6e67e211?q=80&w=400&h=400&fit=crop" alt="Donuts">
+                            <img src="https://images.unsplash.com/photo-1551024601-564d6e67e211?q=80&w=400&h=400&fit=crop" 
+                                 width="400" height="400" 
+                                 loading="lazy"
+                                 alt="Donuts">
                             <div class="quick-view-overlay">
                                 <button class="btn btn-light rounded-pill shadow-sm btn-sm" onclick="showDetail('Donat Gula Klasik', '10.000', 'Donat kentang super lembut dengan taburan gula halus.', 'https://images.unsplash.com/photo-1551024601-564d6e67e211?q=80&w=400&h=400&fit=crop')">Lihat Detail</button>
                             </div>
@@ -304,10 +376,13 @@
                     </div>
                 </div>
 
-                 <div class="col-md-6 col-lg-3 product-item" data-category="minuman" data-name="Matcha">
+                <div class="col-md-6 col-lg-3 product-item" data-category="minuman" data-name="Matcha">
                     <div class="card product-card-full">
                         <div class="product-img-box">
-                            <img src="https://images.unsplash.com/photo-1515823662972-da6a2e4d3002?q=80&w=400&h=400&fit=crop" alt="Matcha">
+                            <img src="https://images.unsplash.com/photo-1515823662972-da6a2e4d3002?q=80&w=400&h=400&fit=crop" 
+                                 width="400" height="400" 
+                                 loading="lazy"
+                                 alt="Matcha">
                             <div class="quick-view-overlay">
                                 <button class="btn btn-light rounded-pill shadow-sm btn-sm" onclick="showDetail('Matcha Latte', '24.000', 'Teh hijau Jepang premium dicampur susu creamy.', 'https://images.unsplash.com/photo-1515823662972-da6a2e4d3002?q=80&w=400&h=400&fit=crop')">Lihat Detail</button>
                             </div>
@@ -337,7 +412,7 @@
                 <li class="nav-item"><a href="products.html" class="nav-link text-white small">Menu</a></li>
                 <li class="nav-item"><a href="#" class="nav-link text-white small">Lokasi</a></li>
                 <li class="nav-item"><a href="#" class="nav-link text-white small">Kontak</a></li>
-                <li class="nav-item"><a href="index.html#blog" class="nav-link text-white small">Blog</a></li>
+                <li class="nav-item"><a href="blog.html" class="nav-link text-white small">Blog</a></li>
             </ul>
             <p class="mt-4 small text-white-50">&copy; 2023 Bite Bakery Inc. Hak cipta dilindungi.</p>
         </div>
@@ -376,14 +451,7 @@
             const btns = document.querySelectorAll('.category-btn');
             
             // Active Button State
-            btns.forEach(btn => {
-                if (btn.innerText.toLowerCase().includes(category) || (category === 'all' && btn.innerText === 'Semua')) {
-                    btn.classList.add('active');
-                } else {
-                    btn.classList.remove('active');
-                }
-                btn.classList.remove('active');
-            });
+            btns.forEach(btn => btn.classList.remove('active'));
             event.target.classList.add('active');
 
             items.forEach(item => {
@@ -396,7 +464,11 @@
         }
 
         function filterProducts() {
-            const input = document.getElementById('searchInput').value.toLowerCase();
+            // FIX: Ensure element exists before getting value
+            const searchInput = document.getElementById('searchInput');
+            if (!searchInput) return;
+
+            const input = searchInput.value.toLowerCase();
             const items = document.querySelectorAll('.product-item');
 
             items.forEach(item => {
@@ -408,12 +480,15 @@
                 }
             });
         }
-        // Enable search on Enter key
-        document.getElementById('searchInput').addEventListener('keyup', filterProducts);
-
+        
+        // Enable search on KeyUp
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) {
+            searchInput.addEventListener('keyup', filterProducts);
+        }
 
         // --- 2. PRODUCT DETAIL MODAL ---
-        let currentProductName = ""; // Menyimpan nama produk yang sedang dibuka di modal
+        let currentProductName = ""; 
 
         function showDetail(title, price, desc, img) {
             document.getElementById('modal-title').innerText = title;
@@ -421,7 +496,7 @@
             document.getElementById('modal-desc').innerText = desc;
             document.getElementById('modal-img').src = img;
             
-            currentProductName = title; // Simpan nama untuk tombol WA di modal
+            currentProductName = title; 
 
             const productModal = new bootstrap.Modal(document.getElementById('productModal'));
             productModal.show();
@@ -431,15 +506,10 @@
             orderViaWA(currentProductName);
         }
 
-
         // --- 3. WHATSAPP FUNCTIONALITY ---
         function orderViaWA(productName) {
-            // GANTI NOMOR DI BAWAH INI DENGAN NOMOR WA ANDA
             const phoneNumber = "628123456789"; 
-            
             const message = `Halo Bite Bakery, saya ingin memesan ${productName}. Apakah masih tersedia?`;
-            
-            // Membuka link WA di tab baru
             const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
             window.open(url, '_blank');
         }

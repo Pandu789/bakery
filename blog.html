@@ -3,8 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog & Berita - Bite Bakery</title>
-    
+    <title>Blog Bite Bakery - Resep, Tips Baking & Berita Terbaru</title>
+    <meta name="description" content="Temukan resep rahasia, tips memanggang anti-gagal, dan tren kue terbaru di Blog Bite Bakery. Panduan lengkap untuk pecinta roti artisan.">
+    <meta name="keywords" content="blog roti, tips baking, resep sourdough, cara membuat donat, bite bakery news">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.bitebakery.com/blog.html">
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
+
+    <meta property="og:type" content="blog">
+    <meta property="og:url" content="https://www.bitebakery.com/blog.html">
+    <meta property="og:title" content="Blog Bite Bakery - Cerita dari Dapur">
+    <meta property="og:description" content="Kumpulan resep dan tips baking terbaik dari dapur Bite Bakery.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=1200">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Blog",
+      "name": "Blog Bite Bakery",
+      "description": "Temukan tips memanggang, resep rahasia, dan berita terbaru seputar dunia roti dan kue artisan.",
+      "url": "https://www.bitebakery.com/blog.html",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Bite Bakery",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.bitebakery.com/assets/logo.png"
+        }
+      }
+    }
+    </script>
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
@@ -69,7 +102,7 @@
             border-radius: 10px; overflow: hidden;
         }
         .blog-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
-        .blog-img-box { height: 220px; overflow: hidden; }
+        .blog-img-box { height: 220px; overflow: hidden; position: relative; }
         .blog-img-box img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
         .blog-card:hover .blog-img-box img { transform: scale(1.1); }
         
@@ -104,7 +137,7 @@
     <nav class="navbar navbar-expand-lg navbar-light fixed-top">
         <div class="container">
             <a class="navbar-brand" href="index.html">BAKE</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
@@ -113,7 +146,6 @@
                     <li class="nav-item"><a class="nav-link" href="products.html">Produk</a></li>
                     <li class="nav-item"><a class="nav-link" href="about.html">Tentang</a></li>
                     <li class="nav-item"><a class="nav-link" href="gallery.html">Galeri</a></li>
-                    
                     <li class="nav-item"><a class="nav-link text-primary-custom" href="blog.html">Blog</a></li>
                 </ul>
             </div>
@@ -123,7 +155,7 @@
         </div>
     </nav>
 
-    <section class="py-5 mt-5">
+    <header class="py-5 mt-5">
         <div class="container pt-4 text-center">
             <span class="text-uppercase fw-bold text-primary-custom ls-2">Jurnal Kami</span>
             <h1 class="display-4 fw-bold mt-2">Cerita dari Dapur</h1>
@@ -131,55 +163,57 @@
                 Temukan tips memanggang, resep rahasia, dan berita terbaru seputar dunia roti dan kue artisan.
             </p>
         </div>
-    </section>
+    </header>
 
     <section class="pb-5">
         <div class="container">
             
             <div class="mobile-search-container">
                 <div class="input-group search-box">
-                    <input type="text" class="form-control" id="search-input-mobile" placeholder="Cari artikel...">
-                    <button class="btn btn-dark-custom" type="button" onclick="searchBlogMobile()"><i class="bi bi-search"></i></button>
+                    <input type="text" class="form-control" id="search-input-mobile" placeholder="Cari artikel..." aria-label="Cari artikel">
+                    <button class="btn btn-dark-custom" type="button" onclick="searchBlogMobile()" aria-label="Tombol Cari"><i class="bi bi-search"></i></button>
                 </div>
             </div>
 
             <div class="row">
-                
                 <div class="col-lg-8">
                     
-                    <div class="card featured-card">
+                    <article class="card featured-card">
                         <div class="featured-img-box">
                             <a href="article-sourdough.html">
-                                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=800&h=400&fit=crop" alt="Roti Sourdough">
+                                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=800&h=400&fit=crop" 
+                                     width="800" height="400" 
+                                     loading="eager" 
+                                     alt="Roti Sourdough dengan tekstur sempurna">
                             </a>
                             <span class="badge bg-primary-custom position-absolute top-0 start-0 m-3 p-2">Terpopuler</span>
                         </div>
-                        <div class="featured-content">
+                        <div class="featured-content mt-3">
                             <div class="text-primary-custom fw-bold small text-uppercase mb-2">Tips & Trik • 20 Oktober 2023</div>
                             <h2 class="fw-bold mb-3"><a href="article-sourdough.html" class="text-decoration-none text-dark">Panduan Lengkap Merawat Sourdough Starter di Rumah</a></h2>
                             <p class="text-muted mb-4">Membuat roti sourdough sendiri di rumah bisa menakutkan bagi pemula. Namun dengan panduan yang tepat, Anda bisa menghasilkan roti sekelas artisan bakery.</p>
                             <a href="article-sourdough.html" class="btn btn-outline-dark rounded-0 px-4">Baca Selengkapnya</a>
                         </div>
-                    </div>
+                    </article>
 
                     <div class="row g-4" id="blog-posts-container">
                         </div>
 
                     <div class="mt-5">
-                        <nav aria-label="Page navigation">
+                        <nav aria-label="Navigasi Halaman Blog">
                             <ul class="pagination justify-content-center" id="pagination-container"></ul>
                         </nav>
                     </div>
                 </div>
 
-                <div class="col-lg-4 mt-5 mt-lg-0">
+                <aside class="col-lg-4 mt-5 mt-lg-0">
                     <div class="ps-lg-4">
                         
                         <div class="mb-5 sidebar-search">
                             <h5 class="widget-title">Cari Artikel</h5>
                             <div class="input-group search-box">
-                                <input type="text" class="form-control" id="search-input" placeholder="Ketik kata kunci...">
-                                <button class="btn btn-dark-custom" type="button" onclick="searchBlog()"><i class="bi bi-search"></i></button>
+                                <input type="text" class="form-control" id="search-input" placeholder="Ketik kata kunci..." aria-label="Ketik kata kunci artikel">
+                                <button class="btn btn-dark-custom" type="button" onclick="searchBlog()" aria-label="Tombol Cari"><i class="bi bi-search"></i></button>
                             </div>
                         </div>
 
@@ -193,7 +227,7 @@
                         </div>
 
                     </div>
-                </div>
+                </aside>
 
             </div>
         </div>
@@ -288,12 +322,13 @@
                 container.innerHTML = '<div class="col-12 text-center py-5"><p class="text-muted">Tidak ada artikel ditemukan.</p></div>';
             } else {
                 paginatedPosts.forEach(post => {
+                    // PageSpeed Optimization: Added explicit width/height and loading="lazy" inside the loop
                     const html = `
-                        <div class="col-md-6 fade-in">
+                        <article class="col-md-6 fade-in">
                             <div class="card blog-card">
                                 <div class="blog-img-box">
                                     <a href="${post.link}">
-                                        <img src="${post.img}" alt="${post.title}">
+                                        <img src="${post.img}" width="600" height="400" loading="lazy" alt="${post.title}">
                                     </a>
                                 </div>
                                 <div class="card-body p-4">
@@ -305,7 +340,7 @@
                                     <a href="${post.link}" class="blog-link">Baca Selengkapnya</a>
                                 </div>
                             </div>
-                        </div>
+                        </article>
                     `;
                     container.innerHTML += html;
                 });

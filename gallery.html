@@ -3,14 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Galeri Foto - Bite Bakery</title>
-    
+    <title>Galeri Kue & Roti - Portofolio Bite Bakery</title>
+    <meta name="description" content="Lihat koleksi foto kue ulang tahun, roti sourdough artisan, dan suasana dapur Bite Bakery. Inspirasi untuk pesanan kue spesial Anda.">
+    <meta name="keywords" content="galeri kue, foto roti artisan, desain kue ulang tahun, portofolio bakery, bite bakery gallery">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.bitebakery.com/gallery.html">
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.bitebakery.com/gallery.html">
+    <meta property="og:title" content="Galeri Bite Bakery - Seni dalam Setiap Gigitan">
+    <meta property="og:description" content="Intip koleksi kreasi terbaik kami, mulai dari wedding cake hingga sourdough hangat.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=1200">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ImageGallery",
+      "name": "Galeri Foto Bite Bakery",
+      "description": "Koleksi foto produk roti artisan dan kue premium dari Bite Bakery.",
+      "provider": {
+        "@type": "Bakery",
+        "name": "Bite Bakery",
+        "image": "https://www.bitebakery.com/assets/logo.png"
+      },
+      "image": [
+        {
+          "@type": "ImageObject",
+          "url": "https://images.unsplash.com/photo-1578985545062-69928b1d9587",
+          "caption": "Black Forest Cake Premium"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://images.unsplash.com/photo-1509440159596-0249088772ff",
+          "caption": "Roti Sourdough Artisan"
+        }
+      ]
+    }
+    </script>
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
 
     <style>
-        /* --- STYLE KONSISTEN (SAMA DENGAN HALAMAN LAIN) --- */
+        /* --- STYLE KONSISTEN --- */
         :root {
             --color-primary: #C85A3D; /* Terracotta */
             --color-secondary: #DDB6AD; /* Dusty Pink */
@@ -34,12 +75,8 @@
         .bg-primary-custom { background-color: var(--color-primary) !important; color: white; }
         .btn-dark-custom {
             background-color: var(--color-dark);
-            color: white;
-            padding: 10px 30px;
-            border-radius: 0;
-            text-transform: uppercase;
-            font-size: 0.8rem;
-            transition: 0.3s;
+            color: white; padding: 10px 30px; border-radius: 0;
+            text-transform: uppercase; font-size: 0.8rem; transition: 0.3s;
         }
         .btn-dark-custom:hover { background-color: black; color: white; }
 
@@ -77,9 +114,9 @@
             border-color: var(--color-primary);
         }
 
-        /* Masonry Layout (Pinterest Style) */
+        /* Masonry Layout */
         .gallery-container {
-            column-count: 3; /* 3 Kolom di Desktop */
+            column-count: 3; 
             column-gap: 20px;
         }
         @media (max-width: 992px) { .gallery-container { column-count: 2; } }
@@ -87,7 +124,7 @@
 
         /* Gallery Item Card */
         .gallery-item {
-            display: inline-block; /* Mencegah item terpotong antar kolom */
+            display: inline-block; /* Mencegah item terpotong */
             width: 100%;
             margin-bottom: 20px;
             position: relative;
@@ -95,6 +132,8 @@
             border-radius: 15px;
             cursor: pointer;
             box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            /* CLS Fix: Background color placeholder while loading */
+            background-color: #E8DCD9; 
         }
         
         .gallery-item img {
@@ -104,98 +143,28 @@
             display: block;
         }
 
-        /* Hover Effect (Overlay) */
+        /* Hover Effect */
         .gallery-overlay {
             position: absolute;
             top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(42, 44, 45, 0.4); /* Dark Overlay */
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: opacity 0.3s ease;
+            background: rgba(42, 44, 45, 0.4);
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; transition: opacity 0.3s ease;
         }
         .gallery-overlay i {
-            color: white;
-            font-size: 2rem;
-            transform: scale(0);
-            transition: transform 0.3s ease;
+            color: white; font-size: 2rem; transform: scale(0); transition: transform 0.3s ease;
         }
 
-        .gallery-item:hover img {
-            transform: scale(1.1);
-        }
-        .gallery-item:hover .gallery-overlay {
-            opacity: 1;
-        }
-        .gallery-item:hover .gallery-overlay i {
-            transform: scale(1);
-        }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-item:hover .gallery-overlay i { transform: scale(1); }
 
         /* Footer */
-        footer {
-            background-color: var(--color-primary);
-            color: white;
-            padding: 50px 0 20px;
-        }
-        /* --- STYLE NAVBAR --- */
-        .navbar {
-            border-bottom: 1px solid rgba(0,0,0,0.05);
-            background-color: var(--color-bg); /* Warna Cream Default */
-            transition: all 0.4s ease; /* Efek transisi halus saat scroll */
-            padding: 15px 0;
-        }
-
-        /* Style saat navbar di-scroll (Opsional: menjadi putih) */
-        .navbar.scrolled {
-            background-color: #ffffff;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-            padding: 10px 0;
-        }
-
-        /* Logo Brand */
-        .navbar-brand {
-            background-color: var(--color-primary);
-            color: white !important;
-            padding: 5px 15px;
-            font-weight: 800;
-            letter-spacing: 1px;
-            font-size: 1.2rem;
-        }
-
-        /* Link Menu */
-        .nav-link {
-            color: var(--color-dark) !important;
-            margin: 0 10px;
-            position: relative;
-            transition: color 0.3s;
-        }
-
-        .nav-link:hover {
-            color: var(--color-primary) !important;
-        }
-
-        /* Garis bawah animasi saat hover/aktif */
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: 0;
-            left: 50%;
-            background-color: var(--color-primary);
-            transition: all 0.3s ease-in-out;
-            transform: translateX(-50%);
-        }
-
-        .nav-link:hover::after,
-        .nav-link.active::after {
-            width: 100%;
-        }
-
-        .nav-link.active {
-            color: var(--color-primary) !important;
-        }
+        footer { background-color: var(--color-primary); color: white; padding: 50px 0 20px; }
+        
+        /* Navbar Links */
+        .nav-link { color: var(--color-dark) !important; margin: 0 10px; position: relative; transition: color 0.3s; }
+        .nav-link:hover, .nav-link.active { color: var(--color-primary) !important; }
     </style>
 </head>
 <body>
@@ -203,43 +172,27 @@
  <nav class="navbar navbar-expand-lg navbar-light fixed-top transition-all" id="mainNavbar">
         <div class="container">
             <a class="navbar-brand" href="index.html">BAKE</a>
-            
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            
             <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
                 <ul class="navbar-nav text-uppercase small fw-bold">
-                    <li class="nav-item">
-                        <a class="nav-link" href="index.html">Beranda</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="products.html">Produk</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="about.html">Tentang</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="gallery.html">Galeri</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="blog.html">Blog</a>
-                    </li>
+                    <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">Produk</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="gallery.html">Galeri</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
                 </ul>
             </div>
-            
             <div class="d-flex align-items-center">
                 <button type="button" class="btn btn-dark-custom btn-sm position-relative shadow-sm" data-bs-toggle="modal" data-bs-target="#cartModal">
                     <i class="bi bi-cart-fill me-1"></i> <span class="d-none d-sm-inline">Keranjang</span>
-                    <span id="cart-count-badge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger border border-light" style="display: none;">
-                        0
-                    </span>
                 </button>
             </div>
         </div>
     </nav>
 
-    <section class="text-center pt-5 mt-5 mb-4">
+    <header class="text-center pt-5 mt-5 mb-4">
         <div class="container pt-5">
             <span class="text-uppercase fw-bold text-primary-custom ls-2">Portofolio Kami</span>
             <h1 class="display-4 fw-bold mt-2">Seni dalam Setiap Gigitan</h1>
@@ -254,54 +207,54 @@
                 <button class="gallery-filter-btn" data-filter="vibes">Suasana</button>
             </div>
         </div>
-    </section>
+    </header>
 
     <section class="pb-5 mb-5">
         <div class="container">
             <div class="gallery-container">
                 
                 <div class="gallery-item" data-category="cake" onclick="openLightbox(this)">
-                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=600&fit=crop" alt="Black Forest Cake">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=600&fit=crop" width="600" height="800" loading="eager" alt="Kue Black Forest Premium">
                     <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
                 </div>
 
                 <div class="gallery-item" data-category="bread" onclick="openLightbox(this)">
-                    <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=600&fit=crop" alt="Sourdough Bread">
+                    <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=600&fit=crop" width="600" height="400" loading="eager" alt="Roti Sourdough Otentik">
                     <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
                 </div>
 
                 <div class="gallery-item" data-category="vibes" onclick="openLightbox(this)">
-                    <img src="https://images.unsplash.com/photo-1556910103-1c02745a30bf?q=80&w=600&fit=crop" alt="Making Dough">
+                    <img src="https://images.unsplash.com/photo-1556910103-1c02745a30bf?q=80&w=600&fit=crop" width="600" height="600" loading="eager" alt="Proses Pembuatan Adonan">
                     <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
                 </div>
 
                 <div class="gallery-item" data-category="cake" onclick="openLightbox(this)">
-                    <img src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?q=80&w=600&fit=crop" alt="Wedding Cake Detail">
+                    <img src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?q=80&w=600&fit=crop" width="600" height="800" loading="lazy" alt="Detail Kue Pernikahan Elegan">
                     <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
                 </div>
 
                 <div class="gallery-item" data-category="bread" onclick="openLightbox(this)">
-                    <img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?q=80&w=600&fit=crop" alt="Baguette Basket">
+                    <img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?q=80&w=600&fit=crop" width="600" height="400" loading="lazy" alt="Keranjang Baguette Segar">
                     <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
                 </div>
 
                 <div class="gallery-item" data-category="vibes" onclick="openLightbox(this)">
-                    <img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?q=80&w=600&fit=crop" alt="Coffee and Croissant">
+                    <img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?q=80&w=600&fit=crop" width="600" height="400" loading="lazy" alt="Sajian Kopi dan Croissant">
                     <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
                 </div>
 
                 <div class="gallery-item" data-category="cake" onclick="openLightbox(this)">
-                    <img src="https://images.unsplash.com/photo-1627834377411-8da5f4f09de8?q=80&w=600&fit=crop" alt="Strawberry Shortcake">
+                    <img src="https://images.unsplash.com/photo-1627834377411-8da5f4f09de8?q=80&w=600&fit=crop" width="600" height="600" loading="lazy" alt="Strawberry Shortcake Potong">
                     <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
                 </div>
 
                 <div class="gallery-item" data-category="bread" onclick="openLightbox(this)">
-                    <img src="https://images.unsplash.com/photo-1586444248902-2f64eddc13df?q=80&w=600&fit=crop" alt="Croissant Layers">
+                    <img src="https://images.unsplash.com/photo-1586444248902-2f64eddc13df?q=80&w=600&fit=crop" width="600" height="400" loading="lazy" alt="Lapisan Croissant Renyah">
                     <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
                 </div>
 
                  <div class="gallery-item" data-category="vibes" onclick="openLightbox(this)">
-                    <img src="https://images.unsplash.com/photo-1484329686913-92f7ea066708?q=80&w=600&fit=crop" alt="Bakery Interior">
+                    <img src="https://images.unsplash.com/photo-1484329686913-92f7ea066708?q=80&w=600&fit=crop" width="600" height="400" loading="lazy" alt="Interior Toko Roti">
                     <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
                 </div>
 
@@ -316,10 +269,10 @@
             </div>
             <ul class="nav justify-content-center border-top border-white border-opacity-25 pt-4">
                 <li class="nav-item"><a href="index.html" class="nav-link text-white small">Beranda</a></li>
-                <li class="nav-item"><a href="index.html#products" class="nav-link text-white small">Menu</a></li>
+                <li class="nav-item"><a href="products.html" class="nav-link text-white small">Menu</a></li>
                 <li class="nav-item"><a href="#" class="nav-link text-white small">Lokasi</a></li>
                 <li class="nav-item"><a href="#" class="nav-link text-white small">Kontak</a></li>
-                <li class="nav-item"><a href="index.html#blog" class="nav-link text-white small">Blog</a></li>
+                <li class="nav-item"><a href="blog.html" class="nav-link text-white small">Blog</a></li>
             </ul>
             <p class="mt-4 small text-white-50">&copy; 2023 Bite Bakery Inc. Hak cipta dilindungi.</p>
         </div>
@@ -355,7 +308,7 @@
                 galleryItems.forEach(item => {
                     if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
                         item.style.display = 'inline-block'; // Show
-                        // Trigger reflow for animation (optional)
+                        // Trigger reflow for animation
                         item.style.opacity = '0';
                         setTimeout(() => item.style.opacity = '1', 50);
                     } else {

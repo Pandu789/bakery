@@ -3,8 +3,61 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Desain Toko Roti - Bite Bakery</title>
-    
+    <title>Bite Bakery - Toko Roti Artisan & Kue Premium</title>
+    <meta name="description" content="Nikmati kelezatan roti artisan, kue ulang tahun, muffin, dan cookies premium di Bite Bakery. Dibuat dengan bahan alami dan resep warisan terbaik. Pesan via WhatsApp sekarang!">
+    <meta name="keywords" content="toko roti, bakery, roti artisan, kue ulang tahun, brownies, cookies, bite bakery">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.bitebakery.com/">
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.bitebakery.com/">
+    <meta property="og:title" content="Bite Bakery - Toko Roti Artisan & Kue Premium">
+    <meta property="og:description" content="Roti artisan segar dari oven setiap hari. Pesan kue dan pastry favorit Anda di sini.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=1200">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Bakery",
+      "name": "Bite Bakery",
+      "image": "https://images.unsplash.com/photo-1555507036-ab1f4038808a",
+      "url": "https://www.bitebakery.com",
+      "telephone": "+628123456789",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Jl. Contoh No. 123",
+        "addressLocality": "Jakarta",
+        "addressRegion": "DKI Jakarta",
+        "postalCode": "12345",
+        "addressCountry": "ID"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "opens": "08:00",
+        "closes": "20:00"
+      },
+      "servesCuisine": "Bakery",
+      "sameAs": [
+        "https://instagram.com/bitebakery",
+        "https://facebook.com/bitebakery"
+      ]
+    }
+    </script>
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
@@ -151,6 +204,9 @@
             position: relative;
             padding: 120px 0; /* Padding vertikal ditambah */
             overflow: hidden;
+            min-height: 80vh; /* CLS FIX: Ensure hero has height */
+            display: flex;
+            align-items: center;
         }
         
         /* Area Teks Tengah dipersempit agar tidak nabrak */
@@ -213,6 +269,10 @@
         .product-img-wrapper {
             background-color: #E8DCD9; padding: 20px; margin-bottom: 15px;
             text-align: center; overflow: hidden;
+            aspect-ratio: 1 / 1; /* CLS FIX: Maintain square aspect ratio */
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         .product-img-wrapper img {
             max-width: 100%; height: auto;
@@ -277,23 +337,23 @@
     </nav>
 
     <div class="floating-container">
-        <button onclick="scrollToTop()" id="btnBackToTop" class="float-top" title="Kembali ke Atas">
+        <button onclick="scrollToTop()" id="btnBackToTop" class="float-top" title="Kembali ke Atas" aria-label="Kembali ke Atas">
             <i class="bi bi-arrow-up"></i>
         </button>
         
-        <a href="https://wa.me/628123456789?text=Halo%20Bite%20Bakery,%20saya%20tertarik%20dengan%20produk%20Anda." target="_blank" class="float-wa" title="Chat via WhatsApp">
+        <a href="https://wa.me/628123456789?text=Halo%20Bite%20Bakery,%20saya%20tertarik%20dengan%20produk%20Anda." target="_blank" class="float-wa" title="Chat via WhatsApp" aria-label="Chat via WhatsApp">
             <i class="bi bi-whatsapp"></i>
         </a>
     </div>
 
     <section class="hero-section">
         <div class="deco-img-wrapper deco-top-right">
-            <img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?q=80&w=300&h=300&fit=crop" alt="Roti Artisan" class="img-fluid shadow">
+            <img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?q=80&w=300&h=300&fit=crop" width="300" height="300" alt="Roti Artisan dan Sourdough" class="img-fluid shadow">
         </div>
         
         <div class="deco-img-wrapper deco-bottom-left">
             <div class="p-2 border border-2 border-danger-subtle rounded-circle">
-                <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=250&h=250&fit=crop" alt="Croissant" class="img-fluid rounded-circle">
+                <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=250&h=250&fit=crop" width="250" height="250" alt="Croissant Butter Premium" class="img-fluid rounded-circle">
             </div>
         </div>
 
@@ -347,7 +407,7 @@
                 <div class="col-md-4 product-item" data-category="cookies">
                     <div class="product-card">
                         <div class="product-img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?q=80&w=250&h=250&fit=crop" alt="Cookies">
+                            <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?q=80&w=250&h=250&fit=crop" width="250" height="250" loading="lazy" alt="Kukis Cokelat Ganda">
                         </div>
                         <div class="d-flex justify-content-between align-items-center mb-2 px-2">
                             <div class="text-start">
@@ -365,7 +425,7 @@
                 <div class="col-md-4 product-item" data-category="muffins">
                     <div class="product-card">
                         <div class="product-img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?q=80&w=250&h=250&fit=crop" alt="Muffins">
+                            <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?q=80&w=250&h=250&fit=crop" width="250" height="250" loading="lazy" alt="Muffin Blueberry Segar">
                         </div>
                          <div class="d-flex justify-content-between align-items-center mb-2 px-2">
                             <div class="text-start">
@@ -383,7 +443,7 @@
                 <div class="col-md-4 product-item" data-category="cake">
                     <div class="product-card">
                         <div class="product-img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?q=80&w=250&h=250&fit=crop" alt="Cupcake">
+                            <img src="https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?q=80&w=250&h=250&fit=crop" width="250" height="250" loading="lazy" alt="Cupcake Vanila Cream">
                         </div>
                          <div class="d-flex justify-content-between align-items-center mb-2 px-2">
                             <div class="text-start">
@@ -398,10 +458,10 @@
                     </div>
                 </div>
 
-                 <div class="col-md-4 product-item" data-category="other">
+                <div class="col-md-4 product-item" data-category="other">
                     <div class="product-card">
                         <div class="product-img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1569535116659-065b34b156e4?q=80&w=250&h=250&fit=crop" alt="Pretzel">
+                            <img src="https://images.unsplash.com/photo-1569535116659-065b34b156e4?q=80&w=250&h=250&fit=crop" width="250" height="250" loading="lazy" alt="Pretzel Gurih">
                         </div>
                          <div class="d-flex justify-content-between align-items-center mb-2 px-2">
                             <div class="text-start">
@@ -416,10 +476,10 @@
                     </div>
                 </div>
 
-                 <div class="col-md-4 product-item" data-category="brownies">
+                <div class="col-md-4 product-item" data-category="brownies">
                     <div class="product-card">
                         <div class="product-img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1612203985729-70726954388c?q=80&w=250&h=250&fit=crop" alt="Brownies">
+                            <img src="https://images.unsplash.com/photo-1612203985729-70726954388c?q=80&w=250&h=250&fit=crop" width="250" height="250" loading="lazy" alt="Brownies Fudgy Cokelat">
                         </div>
                          <div class="d-flex justify-content-between align-items-center mb-2 px-2">
                             <div class="text-start">
@@ -434,10 +494,10 @@
                     </div>
                 </div>
 
-                 <div class="col-md-4 product-item" data-category="cake">
+                <div class="col-md-4 product-item" data-category="cake">
                     <div class="product-card">
                         <div class="product-img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?q=80&w=250&h=250&fit=crop" alt="Cake">
+                            <img src="https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?q=80&w=250&h=250&fit=crop" width="250" height="250" loading="lazy" alt="Kue Red Velvet">
                         </div>
                          <div class="d-flex justify-content-between align-items-center mb-2 px-2">
                             <div class="text-start">
@@ -455,7 +515,7 @@
                 <div class="col-md-4 product-item hidden-product" data-category="cookies">
                     <div class="product-card">
                         <div class="product-img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1618923850107-d1a234d8a669?q=80&w=250&h=250&fit=crop" alt="Macaron">
+                            <img src="https://images.unsplash.com/photo-1618923850107-d1a234d8a669?q=80&w=250&h=250&fit=crop" width="250" height="250" loading="lazy" alt="Macaron Prancis Warna Warni">
                         </div>
                         <div class="d-flex justify-content-between align-items-center mb-2 px-2">
                             <div class="text-start">
@@ -472,7 +532,7 @@
             </div>
             
             <div class="text-center mt-4">
-                <a href="products.html" class="btn btn-dark-custom">Lihat Semua Produk</a>
+                <button id="seeMoreBtn" class="btn btn-dark-custom">Lihat Produk Lainnya</button>
             </div>
         </div>
     </section>
@@ -482,7 +542,7 @@
             <div class="row align-items-center">
                 <div class="col-md-5">
                     <div class="bg-primary-custom p-4 rounded-3 text-center">
-                         <img src="https://images.unsplash.com/photo-1583332130317-deba4da00630?q=80&w=300&h=400&fit=crop" alt="Baker" class="img-fluid rounded shadow">
+                         <img src="https://images.unsplash.com/photo-1583332130317-deba4da00630?q=80&w=300&h=400&fit=crop" width="300" height="400" loading="lazy" alt="Baker Professional" class="img-fluid rounded shadow">
                     </div>
                 </div>
                 <div class="col-md-7 ps-md-5 mt-4 mt-md-0">
@@ -501,11 +561,11 @@
         <div class="container">
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <h2 class="fw-bold">Surga Kue</h2>
-                <div><a href="products.html"><i class="bi bi-arrow-right-circle fs-3 text-dark"></i></a></div>
+                <div><a href="products.html" aria-label="Lihat semua kue"><i class="bi bi-arrow-right-circle fs-3 text-dark"></i></a></div>
             </div>
             <div class="row">
                 <div class="col-md-6 mb-3">
-                    <img src="https://images.unsplash.com/photo-1542826438-bd32f43d626f?q=80&w=600&h=400&fit=crop" class="img-fluid w-100 object-fit-cover" style="height: 300px;" alt="Kue">
+                    <img src="https://images.unsplash.com/photo-1542826438-bd32f43d626f?q=80&w=600&h=400&fit=crop" width="600" height="300" loading="lazy" class="img-fluid w-100 object-fit-cover" style="height: 300px;" alt="Kue Karamel Krim Lezat">
                     <div class="d-flex justify-content-between mt-2">
                          <h5 class="fw-bold">Kue Karamel Krim</h5>
                          <span class="text-primary-custom fw-bold">$25.00</span>
@@ -515,8 +575,8 @@
                     </button>
                 </div>
                  <div class="col-md-6 mb-3">
-                    <img src="https://images.unsplash.com/photo-1488475861469-48b090fb274b?q=80&w=600&h=400&fit=crop" class="img-fluid w-100 object-fit-cover" style="height: 300px;" alt="Kue">
-                     <div class="d-flex justify-content-between mt-2">
+                    <img src="https://images.unsplash.com/photo-1488475861469-48b090fb274b?q=80&w=600&h=400&fit=crop" width="600" height="300" loading="lazy" class="img-fluid w-100 object-fit-cover" style="height: 300px;" alt="Piring Kue Buah Segar">
+                      <div class="d-flex justify-content-between mt-2">
                          <h5 class="fw-bold">Piring Kue Buah</h5>
                          <span class="text-primary-custom fw-bold">$30.00</span>
                     </div>
@@ -540,7 +600,7 @@
                         <div class="text-warning mb-2">★★★★★</div>
                         <p class="small mb-4">"Sangat suka muffinnya! Rasanya nikmat dan segar dari oven."</p>
                         <div class="d-flex align-items-center">
-                             <img src="https://randomuser.me/api/portraits/women/44.jpg" class="rounded-circle me-3" alt="User" width="40" height="40">
+                             <img src="https://randomuser.me/api/portraits/women/44.jpg" width="40" height="40" loading="lazy" class="rounded-circle me-3" alt="Pelanggan Alexa Jenkins">
                              <div>
                                  <h6 class="mb-0 fw-bold">Alexa Jenkins</h6>
                                  <small class="text-muted">Guru Seni</small>
@@ -553,7 +613,7 @@
                         <div class="text-warning mb-2">★★★★★</div>
                         <p class="small mb-4">"Toko roti terbaik di kota. Brownies cokelatnya enak banget!"</p>
                         <div class="d-flex align-items-center">
-                             <img src="https://randomuser.me/api/portraits/men/32.jpg" class="rounded-circle me-3" alt="User" width="40" height="40">
+                             <img src="https://randomuser.me/api/portraits/men/32.jpg" width="40" height="40" loading="lazy" class="rounded-circle me-3" alt="Pelanggan Bryan Adam">
                              <div>
                                  <h6 class="mb-0 fw-bold">Bryan Adam</h6>
                                  <small class="text-muted">Desainer Web</small>
@@ -566,7 +626,7 @@
                         <div class="text-warning mb-2">★★★★★</div>
                         <p class="small mb-4">"Kue berkualitas tinggi dan pengiriman cepat. Membuat pagi saya jauh lebih baik."</p>
                         <div class="d-flex align-items-center">
-                             <img src="https://randomuser.me/api/portraits/women/68.jpg" class="rounded-circle me-3" alt="User" width="40" height="40">
+                             <img src="https://randomuser.me/api/portraits/women/68.jpg" width="40" height="40" loading="lazy" class="rounded-circle me-3" alt="Pelanggan Clara Zuker">
                              <div>
                                  <h6 class="mb-0 fw-bold">Clara Zuker</h6>
                                  <small class="text-muted">Manajer HR</small>
@@ -589,7 +649,7 @@
                 <div class="col-md-4 mb-4">
                     <div class="card blog-card">
                         <div class="blog-img-box">
-                            <img src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?q=80&w=600&h=400&fit=crop" alt="Donat">
+                            <img src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?q=80&w=600&h=400&fit=crop" width="600" height="400" loading="lazy" alt="Donat Mengembang">
                         </div>
                         <div class="card-body p-4">
                             <div class="blog-meta">Tips & Trik • 12 Okt</div>
@@ -603,7 +663,7 @@
                 <div class="col-md-4 mb-4">
                     <div class="card blog-card">
                         <div class="blog-img-box">
-                            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=600&h=400&fit=crop" alt="Sourdough">
+                            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=600&h=400&fit=crop" width="600" height="400" loading="lazy" alt="Roti Sourdough Sehat">
                         </div>
                         <div class="card-body p-4">
                             <div class="blog-meta">Kesehatan • 08 Okt</div>
@@ -617,7 +677,7 @@
                 <div class="col-md-4 mb-4">
                     <div class="card blog-card">
                         <div class="blog-img-box">
-                            <img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?q=80&w=600&h=400&fit=crop" alt="Kopi">
+                            <img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?q=80&w=600&h=400&fit=crop" width="600" height="400" loading="lazy" alt="Kopi dan Croissant">
                         </div>
                         <div class="card-body p-4">
                             <div class="blog-meta">Berita • 25 Sep</div>
@@ -732,14 +792,18 @@
         });
 
         // --- 4. SEE MORE BUTTON ---
-        document.getElementById('seeMoreBtn').addEventListener('click', function() {
-            const hiddenItems = document.querySelectorAll('.hidden-product');
-            hiddenItems.forEach(item => {
-                item.classList.remove('hidden-product');
-                item.style.display = 'block';
+        // FIX: Added safe check in case button is missing
+        const seeMoreBtn = document.getElementById('seeMoreBtn');
+        if(seeMoreBtn){
+            seeMoreBtn.addEventListener('click', function() {
+                const hiddenItems = document.querySelectorAll('.hidden-product');
+                hiddenItems.forEach(item => {
+                    item.classList.remove('hidden-product');
+                    item.style.display = 'block';
+                });
+                this.style.display = 'none'; 
             });
-            this.style.display = 'none'; 
-        });
+        }
 
         // --- 5. BLOG MODAL ---
         function openBlogModal(title, imageSrc, content) {
