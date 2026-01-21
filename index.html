@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desain Toko Roti - Bite Bakery</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            /* Palet Warna */
+            --color-primary: #C85A3D; /* Terracotta/Orange */
+            --color-secondary: #DDB6AD; /* Dusty Pink */
+            --color-bg: #F0EBE4; /* Cream/Off-white */
+            --color-dark: #2A2C2D; /* Dark Charcoal */
+            --grid-line: rgba(0,0,0,0.05);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-dark);
+            /* Efek Grid Pattern Background */
+            background-image: 
+                linear-gradient(var(--grid-line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+            background-size: 80px 80px;
+        }
+
+        /* --- UTILITY CLASSES --- */
+        .text-primary-custom { color: var(--color-primary) !important; }
+        .bg-primary-custom { background-color: var(--color-primary) !important; color: white; }
+        .bg-secondary-custom { background-color: var(--color-secondary) !important; }
+        
+        /* Custom Buttons */
+        .btn-primary-custom {
+            background-color: var(--color-primary);
+            border: none;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 0;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+        .btn-primary-custom:hover {
+            background-color: #a8462e;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Tombol Khusus WA */
+        .btn-wa-custom {
+            background-color: #25D366; /* Warna WA */
+            border: none;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px; /* Lebih bulat */
+            font-weight: 700;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+        .btn-wa-custom:hover {
+            background-color: #128C7E;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-dark-custom {
+            background-color: var(--color-dark);
+            color: white;
+            border-radius: 0;
+            padding: 10px 30px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            transition: all 0.3s;
+        }
+        .btn-dark-custom:hover {
+            background-color: #000;
+            color: white;
+        }
+
+        /* --- FLOATING BUTTONS (WA & TOP) --- */
+        .floating-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+
+        /* Tombol WA Melayang */
+        .float-wa {
+            width: 60px; height: 60px;
+            background-color: #25D366; color: white;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 32px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            text-decoration: none; transition: 0.3s;
+            animation: pulse 2s infinite;
+        }
+        .float-wa:hover { background-color: #128C7E; color: white; transform: scale(1.1); }
+
+        /* Tombol Back to Top */
+        .float-top {
+            width: 50px; height: 50px;
+            background-color: var(--color-primary); color: white;
+            border-radius: 50%; border: none;
+            display: none; /* Hidden by default */
+            align-items: center; justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            cursor: pointer; transition: 0.3s;
+        }
+        .float-top:hover { background-color: var(--color-dark); transform: translateY(-5px); }
+
+        /* Animasi Denyut WA */
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+
+        /* --- NAVBAR --- */
+        .navbar {
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            background-color: var(--color-bg);
+        }
+        .navbar-brand {
+            background-color: var(--color-primary);
+            color: white !important;
+            padding: 5px 10px;
+            font-weight: bold;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero-section {
+            position: relative;
+            padding: 120px 0; /* Padding vertikal ditambah */
+            overflow: hidden;
+        }
+        
+        /* Area Teks Tengah dipersempit agar tidak nabrak */
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 550px; /* Dibuat lebih sempit */
+            margin: 0 auto;
+        }
+        
+        /* Font Judul Disesuaikan */
+        .hero-section h1 {
+            font-weight: 800;
+            font-size: 2.5rem; /* Dikecilkan */
+            line-height: 1.3;
+        }
+        
+        .hero-section p {
+            font-size: 1rem;
+            padding: 0 20px;
+        }
+
+        /* Dekorasi Gambar Diagonal - UKURAN DIPERKECIL */
+        .deco-img-wrapper {
+            position: absolute;
+            z-index: 1;
+            display: none;
+        }
+        /* Hanya tampil di layar besar (Desktop) */
+        @media (min-width: 992px) {
+            .deco-img-wrapper { display: block; }
+        }
+        
+        .deco-top-right { 
+            top: 8%; 
+            right: 2%; /* Lebih minggir ke kanan */
+            width: 220px; /* Lebih kecil */
+        }
+        .deco-top-right::before {
+            content: ''; position: absolute; top: 15px; right: -15px;
+            width: 100%; height: 100%; background-color: var(--color-primary); z-index: -1;
+        }
+        
+        .deco-bottom-left { 
+            bottom: 8%; 
+            left: 2%; /* Lebih minggir ke kiri */
+            width: 180px; /* Lebih kecil */
+        }
+
+        /* --- FEATURES --- */
+        .features-bar {
+            background-color: var(--color-primary);
+            color: white;
+            padding: 40px 0;
+        }
+        .feature-icon i { font-size: 2rem; margin-bottom: 10px; display: block; }
+
+        /* --- PRODUCT SECTION --- */
+        .product-card { background: transparent; border: none; margin-bottom: 30px; }
+        .product-img-wrapper {
+            background-color: #E8DCD9; padding: 20px; margin-bottom: 15px;
+            text-align: center; overflow: hidden;
+        }
+        .product-img-wrapper img {
+            max-width: 100%; height: auto;
+            filter: drop-shadow(5px 5px 10px rgba(0,0,0,0.2));
+            transition: transform 0.3s;
+        }
+        .product-card:hover img { transform: scale(1.05); }
+        .nav-link.active-filter {
+            color: var(--color-primary) !important;
+            border-bottom: 2px solid var(--color-primary);
+        }
+        .hidden-product { display: none; }
+
+        /* --- SECTIONS LAIN --- */
+        .baker-section { background-color: var(--color-secondary); padding: 80px 0; }
+        
+        .blog-card {
+            background-color: white; border: none; transition: 0.3s;
+            height: 100%;
+        }
+        .blog-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .blog-img-box { height: 200px; overflow: hidden; }
+        .blog-img-box img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .blog-card:hover .blog-img-box img { transform: scale(1.1); }
+        .blog-meta { font-size: 0.75rem; color: var(--color-primary); font-weight: 700; text-transform: uppercase; margin-bottom: 10px; }
+        .blog-title { font-weight: 800; margin-bottom: 10px; line-height: 1.4; }
+        .blog-link {
+            text-decoration: none; color: var(--color-dark); font-weight: 700; font-size: 0.9rem;
+            border-bottom: 2px solid var(--color-primary); padding-bottom: 2px; cursor: pointer;
+        }
+
+        footer { background-color: var(--color-primary); color: white; padding: 50px 0 20px; }
+    </style>
+</head>
+<body id="home">
+
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top transition-all" id="mainNavbar">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">BAKE</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav text-uppercase small fw-bold">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">Produk</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Galeri</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#reviews">Ulasan</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                </ul>
+            </div>
+            
+            <div class="d-flex align-items-center">
+                <button type="button" class="btn btn-wa-custom btn-sm shadow-sm" onclick="orderViaWA('Tanya Produk')">
+                    <i class="bi bi-whatsapp me-1"></i> Chat Kami
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="floating-container">
+        <button onclick="scrollToTop()" id="btnBackToTop" class="float-top" title="Kembali ke Atas">
+            <i class="bi bi-arrow-up"></i>
+        </button>
+        
+        <a href="https://wa.me/628123456789?text=Halo%20Bite%20Bakery,%20saya%20tertarik%20dengan%20produk%20Anda." target="_blank" class="float-wa" title="Chat via WhatsApp">
+            <i class="bi bi-whatsapp"></i>
+        </a>
+    </div>
+
+    <section class="hero-section">
+        <div class="deco-img-wrapper deco-top-right">
+            <img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?q=80&w=300&h=300&fit=crop" alt="Roti Artisan" class="img-fluid shadow">
+        </div>
+        
+        <div class="deco-img-wrapper deco-bottom-left">
+            <div class="p-2 border border-2 border-danger-subtle rounded-circle">
+                <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=250&h=250&fit=crop" alt="Croissant" class="img-fluid rounded-circle">
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8 text-center hero-content">
+                    <h1 class="mb-3">Cita rasa autentik dalam setiap gigitan roti artisan kami</h1>
+                    <p class="text-muted mb-4">Nikmati kelezatan surgawi di Bite Bakery, di mana setiap gigitan adalah rasa kesempurnaan.</p>
+                    <a href="products.html" class="btn btn-dark-custom btn-lg px-5">LIHAT MENU</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-bar">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-6 col-md-3 mb-3 mb-md-0 border-end border-light">
+                    <div class="feature-icon"><i class="bi bi-award"></i></div>
+                    <h6 class="small text-uppercase">Keahlian<br>Istimewa</h6>
+                </div>
+                <div class="col-6 col-md-3 mb-3 mb-md-0 border-end border-light">
+                    <div class="feature-icon"><i class="bi bi-flower1"></i></div>
+                    <h6 class="small text-uppercase">Bahan<br>Alami</h6>
+                </div>
+                <div class="col-6 col-md-3 border-end border-light">
+                     <div class="feature-icon"><i class="bi bi-box-seam"></i></div>
+                    <h6 class="small text-uppercase">Kemasan<br>Ramah Lingkungan</h6>
+                </div>
+                <div class="col-6 col-md-3">
+                     <div class="feature-icon"><i class="bi bi-truck"></i></div>
+                    <h6 class="small text-uppercase">Pengiriman<br>Cepat & Aman</h6>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5" id="products">
+        <div class="container text-center">
+            <h2 class="fw-bold mb-5">Favorit Pelanggan</h2>
+            
+            <ul class="nav justify-content-center mb-5 small text-uppercase fw-bold" id="product-filters">
+                <li class="nav-item"><a class="nav-link text-dark active-filter" href="#" data-filter="all">Semua</a></li>
+                <li class="nav-item"><a class="nav-link text-muted" href="#" data-filter="cake">Kue</a></li>
+                <li class="nav-item"><a class="nav-link text-muted" href="#" data-filter="muffins">Muffin</a></li>
+                <li class="nav-item"><a class="nav-link text-muted" href="#" data-filter="brownies">Brownies</a></li>
+                <li class="nav-item"><a class="nav-link text-muted" href="#" data-filter="cookies">Kukis</a></li>
+            </ul>
+
+            <div class="row" id="product-list">
+                <div class="col-md-4 product-item" data-category="cookies">
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?q=80&w=250&h=250&fit=crop" alt="Cookies">
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-2 px-2">
+                            <div class="text-start">
+                                <div class="small text-warning">★★★★★</div>
+                                <h6 class="mb-0 fw-bold">Kukis Cokelat Ganda</h6>
+                            </div>
+                            <span class="fw-bold">$12.00</span>
+                        </div>
+                        <button class="btn btn-primary-custom w-100" onclick="orderViaWA('Kukis Cokelat Ganda')">
+                            <i class="bi bi-whatsapp me-2"></i> Pesan via WA
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-md-4 product-item" data-category="muffins">
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?q=80&w=250&h=250&fit=crop" alt="Muffins">
+                        </div>
+                         <div class="d-flex justify-content-between align-items-center mb-2 px-2">
+                            <div class="text-start">
+                                <div class="small text-warning">★★★★★</div>
+                                <h6 class="mb-0 fw-bold">Muffin Segar</h6>
+                            </div>
+                            <span class="fw-bold">$20.00</span>
+                        </div>
+                        <button class="btn btn-primary-custom w-100" onclick="orderViaWA('Muffin Segar')">
+                            <i class="bi bi-whatsapp me-2"></i> Pesan via WA
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-md-4 product-item" data-category="cake">
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?q=80&w=250&h=250&fit=crop" alt="Cupcake">
+                        </div>
+                         <div class="d-flex justify-content-between align-items-center mb-2 px-2">
+                            <div class="text-start">
+                                <div class="small text-warning">★★★★★</div>
+                                <h6 class="mb-0 fw-bold">Cupcake Vanila</h6>
+                            </div>
+                            <span class="fw-bold">$15.00</span>
+                        </div>
+                        <button class="btn btn-primary-custom w-100" onclick="orderViaWA('Cupcake Vanila')">
+                            <i class="bi bi-whatsapp me-2"></i> Pesan via WA
+                        </button>
+                    </div>
+                </div>
+
+                 <div class="col-md-4 product-item" data-category="other">
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1569535116659-065b34b156e4?q=80&w=250&h=250&fit=crop" alt="Pretzel">
+                        </div>
+                         <div class="d-flex justify-content-between align-items-center mb-2 px-2">
+                            <div class="text-start">
+                                <div class="small text-warning">★★★★★</div>
+                                <h6 class="mb-0 fw-bold">Pretzel Ala Bakery</h6>
+                            </div>
+                            <span class="fw-bold">$10.00</span>
+                        </div>
+                        <button class="btn btn-primary-custom w-100" onclick="orderViaWA('Pretzel Ala Bakery')">
+                            <i class="bi bi-whatsapp me-2"></i> Pesan via WA
+                        </button>
+                    </div>
+                </div>
+
+                 <div class="col-md-4 product-item" data-category="brownies">
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1612203985729-70726954388c?q=80&w=250&h=250&fit=crop" alt="Brownies">
+                        </div>
+                         <div class="d-flex justify-content-between align-items-center mb-2 px-2">
+                            <div class="text-start">
+                                <div class="small text-warning">★★★★★</div>
+                                <h6 class="mb-0 fw-bold">Brownies Manis</h6>
+                            </div>
+                            <span class="fw-bold">$18.00</span>
+                        </div>
+                        <button class="btn btn-primary-custom w-100" onclick="orderViaWA('Brownies Manis')">
+                            <i class="bi bi-whatsapp me-2"></i> Pesan via WA
+                        </button>
+                    </div>
+                </div>
+
+                 <div class="col-md-4 product-item" data-category="cake">
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?q=80&w=250&h=250&fit=crop" alt="Cake">
+                        </div>
+                         <div class="d-flex justify-content-between align-items-center mb-2 px-2">
+                            <div class="text-start">
+                                <div class="small text-warning">★★★★★</div>
+                                <h6 class="mb-0 fw-bold">Kue Velvet</h6>
+                            </div>
+                            <span class="fw-bold">$30.00</span>
+                        </div>
+                        <button class="btn btn-primary-custom w-100" onclick="orderViaWA('Kue Velvet')">
+                            <i class="bi bi-whatsapp me-2"></i> Pesan via WA
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-md-4 product-item hidden-product" data-category="cookies">
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1618923850107-d1a234d8a669?q=80&w=250&h=250&fit=crop" alt="Macaron">
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-2 px-2">
+                            <div class="text-start">
+                                <div class="small text-warning">★★★★★</div>
+                                <h6 class="mb-0 fw-bold">Macaron Prancis</h6>
+                            </div>
+                            <span class="fw-bold">$14.00</span>
+                        </div>
+                        <button class="btn btn-primary-custom w-100" onclick="orderViaWA('Macaron Prancis')">
+                            <i class="bi bi-whatsapp me-2"></i> Pesan via WA
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <a href="products.html" class="btn btn-dark-custom">Lihat Semua Produk</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="baker-section" id="baker">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-5">
+                    <div class="bg-primary-custom p-4 rounded-3 text-center">
+                         <img src="https://images.unsplash.com/photo-1583332130317-deba4da00630?q=80&w=300&h=400&fit=crop" alt="Baker" class="img-fluid rounded shadow">
+                    </div>
+                </div>
+                <div class="col-md-7 ps-md-5 mt-4 mt-md-0">
+                    <h2 class="display-5 fw-bold mb-4">Kami buat, Anda nikmati.<br>Kebahagiaan tercipta.</h2>
+                    <p class="mb-4">Setiap hari kami menyiapkan kue lezat untuk Anda menggunakan resep rahasia yang telah diwariskan turun-temurun. Kami memastikan kualitas dalam setiap gigitan.</p>
+                    <div class="d-flex gap-3">
+                        <a href="products.html" class="btn btn-dark-custom">Layanan Kami</a>
+                        <a href="about.html" class="btn btn-outline-dark rounded-0 px-4">Pelajari Lebih Lanjut</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5" id="paradise">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold">Surga Kue</h2>
+                <div><a href="products.html"><i class="bi bi-arrow-right-circle fs-3 text-dark"></i></a></div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <img src="https://images.unsplash.com/photo-1542826438-bd32f43d626f?q=80&w=600&h=400&fit=crop" class="img-fluid w-100 object-fit-cover" style="height: 300px;" alt="Kue">
+                    <div class="d-flex justify-content-between mt-2">
+                         <h5 class="fw-bold">Kue Karamel Krim</h5>
+                         <span class="text-primary-custom fw-bold">$25.00</span>
+                    </div>
+                     <button class="btn btn-primary-custom w-100 mt-2" onclick="orderViaWA('Kue Karamel Krim')">
+                        <i class="bi bi-whatsapp me-2"></i> Pesan via WA
+                    </button>
+                </div>
+                 <div class="col-md-6 mb-3">
+                    <img src="https://images.unsplash.com/photo-1488475861469-48b090fb274b?q=80&w=600&h=400&fit=crop" class="img-fluid w-100 object-fit-cover" style="height: 300px;" alt="Kue">
+                     <div class="d-flex justify-content-between mt-2">
+                         <h5 class="fw-bold">Piring Kue Buah</h5>
+                         <span class="text-primary-custom fw-bold">$30.00</span>
+                    </div>
+                    <button class="btn btn-primary-custom w-100 mt-2" onclick="orderViaWA('Piring Kue Buah')">
+                        <i class="bi bi-whatsapp me-2"></i> Pesan via WA
+                    </button>
+                </div>
+            </div>
+             <div class="text-center mt-4">
+                <a href="gallery.html" class="btn btn-dark-custom">Lihat Galeri Lengkap</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-primary-custom py-5 text-white" id="reviews">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5">Ulasan Pelanggan</h2>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <div class="bg-light text-dark p-4 h-100">
+                        <div class="text-warning mb-2">★★★★★</div>
+                        <p class="small mb-4">"Sangat suka muffinnya! Rasanya nikmat dan segar dari oven."</p>
+                        <div class="d-flex align-items-center">
+                             <img src="https://randomuser.me/api/portraits/women/44.jpg" class="rounded-circle me-3" alt="User" width="40" height="40">
+                             <div>
+                                 <h6 class="mb-0 fw-bold">Alexa Jenkins</h6>
+                                 <small class="text-muted">Guru Seni</small>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="bg-light text-dark p-4 h-100">
+                        <div class="text-warning mb-2">★★★★★</div>
+                        <p class="small mb-4">"Toko roti terbaik di kota. Brownies cokelatnya enak banget!"</p>
+                        <div class="d-flex align-items-center">
+                             <img src="https://randomuser.me/api/portraits/men/32.jpg" class="rounded-circle me-3" alt="User" width="40" height="40">
+                             <div>
+                                 <h6 class="mb-0 fw-bold">Bryan Adam</h6>
+                                 <small class="text-muted">Desainer Web</small>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="bg-light text-dark p-4 h-100">
+                        <div class="text-warning mb-2">★★★★★</div>
+                        <p class="small mb-4">"Kue berkualitas tinggi dan pengiriman cepat. Membuat pagi saya jauh lebih baik."</p>
+                        <div class="d-flex align-items-center">
+                             <img src="https://randomuser.me/api/portraits/women/68.jpg" class="rounded-circle me-3" alt="User" width="40" height="40">
+                             <div>
+                                 <h6 class="mb-0 fw-bold">Clara Zuker</h6>
+                                 <small class="text-muted">Manajer HR</small>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5" id="blog">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Cerita dari Oven</h2>
+                <p class="text-muted">Tips, trik, dan berita toko roti untuk Anda.</p>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card blog-card">
+                        <div class="blog-img-box">
+                            <img src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?q=80&w=600&h=400&fit=crop" alt="Donat">
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="blog-meta">Tips & Trik • 12 Okt</div>
+                            <h5 class="blog-title">Rahasia Donat yang Mengembang Sempurna</h5>
+                            <p class="card-text text-muted small">Temukan teknik yang kami gunakan agar donat kami ringan, berongga, dan lezat setiap saat.</p>
+                            <a href="#" class="blog-link" onclick="openBlogModal('Rahasia Donat yang Mengembang Sempurna', 'https://images.unsplash.com/photo-1550617931-e17a7b70dce2?q=80&w=600&h=400&fit=crop', 'Membuat donat adalah seni. Rahasianya terletak pada proses fermentasi dan suhu minyak. Kami membiarkan adonan mengembang selama 12 jam...')">Baca Selengkapnya</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <div class="card blog-card">
+                        <div class="blog-img-box">
+                            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=600&h=400&fit=crop" alt="Sourdough">
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="blog-meta">Kesehatan • 08 Okt</div>
+                            <h5 class="blog-title">Mengapa Sourdough Lebih Baik untuk Pencernaan</h5>
+                            <p class="card-text text-muted small">Pelajari mengapa roti sourdough fermentasi lambat kami tidak hanya enak, tapi juga ramah untuk perut.</p>
+                            <a href="#" class="blog-link" onclick="openBlogModal('Mengapa Sourdough Lebih Baik untuk Pencernaan', 'https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=600&h=400&fit=crop', 'Roti sourdough dibuat melalui fermentasi adonan menggunakan lactobacilli dan ragi alami. Proses ini memecah gluten...')">Baca Selengkapnya</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <div class="card blog-card">
+                        <div class="blog-img-box">
+                            <img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?q=80&w=600&h=400&fit=crop" alt="Kopi">
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="blog-meta">Berita • 25 Sep</div>
+                            <h5 class="blog-title">Panduan Pasangan Campuran Kopi Baru</h5>
+                            <p class="card-text text-muted small">Kami telah bermitra dengan petani lokal untuk menghadirkan kopi terbaik sebagai pendamping croissant kami.</p>
+                            <a href="#" class="blog-link" onclick="openBlogModal('Panduan Pasangan Campuran Kopi Baru', 'https://images.unsplash.com/photo-1517433670267-08bbd4be890f?q=80&w=600&h=400&fit=crop', 'Tidak ada yang mengalahkan croissant hangat dan secangkir kopi panas. Kami memperkenalkan campuran Arabika baru yang menonjolkan rasa cokelat...')">Baca Selengkapnya</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container text-center">
+            <div class="mb-4">
+                 <i class="bi bi-egg-fried fs-1 text-white-50"></i>
+            </div>
+            <ul class="nav justify-content-center border-top border-white border-opacity-25 pt-4">
+                <li class="nav-item"><a href="#home" class="nav-link text-white small">Beranda</a></li>
+                <li class="nav-item"><a href="products.html" class="nav-link text-white small">Menu</a></li>
+                <li class="nav-item"><a href="#" class="nav-link text-white small">Lokasi</a></li>
+                <li class="nav-item"><a href="#" class="nav-link text-white small">Kontak</a></li>
+                <li class="nav-item"><a href="#blog" class="nav-link text-white small">Blog</a></li>
+            </ul>
+            <p class="mt-4 small text-white-50">&copy; 2023 Bite Bakery Inc. Hak cipta dilindungi.</p>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="blogModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img id="modal-blog-img" src="" class="img-fluid w-100 rounded mb-4" style="height: 300px; object-fit: cover;" alt="Blog Image">
+                    <h3 id="modal-blog-title" class="fw-bold mb-3"></h3>
+                    <p id="modal-blog-content" class="text-muted"></p>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-dark-custom" data-bs-dismiss="modal">Tutup Artikel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // --- 1. WHATSAPP ORDER FUNCTIONALITY ---
+        function orderViaWA(productName) {
+            const phoneNumber = "628123456789"; // GANTI DENGAN NOMOR WA ANDA
+            const message = `Halo Bite Bakery, saya ingin memesan ${productName}. Apakah masih tersedia?`;
+            const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            
+            // Membuka WA di tab baru
+            window.open(url, '_blank');
+        }
+
+        // --- 2. BACK TO TOP BUTTON LOGIC ---
+        const btnTop = document.getElementById('btnBackToTop');
+
+        window.onscroll = function() {
+            if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+                btnTop.style.display = "flex";
+            } else {
+                btnTop.style.display = "none";
+            }
+        };
+
+        function scrollToTop() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // --- 3. FILTER FUNCTIONALITY (Visual Only for Home) ---
+        const filterLinks = document.querySelectorAll('#product-filters .nav-link');
+        const productItems = document.querySelectorAll('.product-item');
+
+        filterLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Remove active class from all
+                filterLinks.forEach(l => {
+                    l.classList.remove('active-filter', 'text-dark');
+                    l.classList.add('text-muted');
+                });
+
+                // Add active class to clicked
+                e.target.classList.add('active-filter', 'text-dark');
+                e.target.classList.remove('text-muted');
+
+                const filterValue = e.target.getAttribute('data-filter');
+
+                productItems.forEach(item => {
+                    if (filterValue === 'all') {
+                        // Don't show hidden items even if 'all' is clicked, unless specifically revealed
+                        if (!item.classList.contains('hidden-product')) {
+                            item.style.display = 'block';
+                        }
+                    } else {
+                        if (item.getAttribute('data-category') === filterValue) {
+                            item.style.display = 'block';
+                            item.classList.remove('hidden-product'); 
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    }
+                });
+            });
+        });
+
+        // --- 4. SEE MORE BUTTON ---
+        document.getElementById('seeMoreBtn').addEventListener('click', function() {
+            const hiddenItems = document.querySelectorAll('.hidden-product');
+            hiddenItems.forEach(item => {
+                item.classList.remove('hidden-product');
+                item.style.display = 'block';
+            });
+            this.style.display = 'none'; 
+        });
+
+        // --- 5. BLOG MODAL ---
+        function openBlogModal(title, imageSrc, content) {
+            document.getElementById('modal-blog-title').innerText = title;
+            document.getElementById('modal-blog-img').src = imageSrc;
+            document.getElementById('modal-blog-content').innerText = content + " (Teks artikel lengkap placeholder...)";
+            
+            const blogModal = new bootstrap.Modal(document.getElementById('blogModal'));
+            blogModal.show();
+        }
+    </script>
+</body>
+</html>

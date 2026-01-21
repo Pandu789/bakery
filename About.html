@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami - Bite Bakery</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <style>
+        /* --- COPY STYLE DARI INDEX.HTML AGAR KONSISTEN --- */
+        :root {
+            --color-primary: #C85A3D; /* Terracotta */
+            --color-secondary: #DDB6AD; /* Dusty Pink */
+            --color-bg: #F0EBE4; /* Cream */
+            --color-dark: #2A2C2D; /* Dark Charcoal */
+            --grid-line: rgba(0,0,0,0.05);
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-dark);
+            /* Grid Pattern */
+            background-image: 
+                linear-gradient(var(--grid-line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+            background-size: 80px 80px;
+        }
+
+        /* Utility Classes */
+        .text-primary-custom { color: var(--color-primary) !important; }
+        .bg-primary-custom { background-color: var(--color-primary) !important; color: white; }
+        .btn-dark-custom {
+            background-color: var(--color-dark);
+            color: white;
+            padding: 10px 30px;
+            border-radius: 0;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            transition: 0.3s;
+        }
+        .btn-dark-custom:hover { background-color: black; color: white; }
+
+        /* Navbar (Sama) */
+        .navbar {
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            background-color: var(--color-bg);
+        }
+        .navbar-brand {
+            background-color: var(--color-primary);
+            color: white !important;
+            padding: 5px 10px;
+            font-weight: bold;
+        }
+
+        /* --- STYLE KHUSUS HALAMAN ABOUT --- */
+        
+        /* About Hero */
+        .about-hero {
+            padding: 120px 0 80px;
+            text-align: center;
+        }
+        
+        /* Timeline / History */
+        .history-img {
+            height: 400px;
+            object-fit: cover;
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 10px 10px 0px var(--color-secondary);
+        }
+
+        /* Team Section */
+        .team-card {
+            border: none;
+            background: transparent;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .team-card:hover {
+            transform: translateY(-10px);
+        }
+        .team-img-box {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 20px;
+            overflow: hidden;
+            border-radius: 50%;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .team-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Quote Banner */
+        .quote-banner {
+            background-color: var(--color-primary);
+            color: white;
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .quote-icon {
+            font-size: 5rem;
+            opacity: 0.2;
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Footer (Sama) */
+        footer {
+            background-color: var(--color-primary);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        /* --- STYLE NAVBAR --- */
+        .navbar {
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            background-color: var(--color-bg); /* Warna Cream Default */
+            transition: all 0.4s ease; /* Efek transisi halus saat scroll */
+            padding: 15px 0;
+        }
+
+        /* Style saat navbar di-scroll (Opsional: menjadi putih) */
+        .navbar.scrolled {
+            background-color: #ffffff;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            padding: 10px 0;
+        }
+
+        /* Logo Brand */
+        .navbar-brand {
+            background-color: var(--color-primary);
+            color: white !important;
+            padding: 5px 15px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            font-size: 1.2rem;
+        }
+
+        /* Link Menu */
+        .nav-link {
+            color: var(--color-dark) !important;
+            margin: 0 10px;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--color-primary) !important;
+        }
+
+        /* Garis bawah animasi saat hover/aktif */
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background-color: var(--color-primary);
+            transition: all 0.3s ease-in-out;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            color: var(--color-primary) !important;
+        }
+         footer { background-color: var(--color-primary); color: white; padding: 50px 0 20px; }
+    </style>
+</head>
+<body>
+
+   <nav class="navbar navbar-expand-lg navbar-light fixed-top transition-all" id="mainNavbar">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">BAKE</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav text-uppercase small fw-bold">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Produk</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">Tentang</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="gallery.html">Galeri</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="blog.html">Blog</a>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="d-flex align-items-center">
+                <button type="button" class="btn btn-dark-custom btn-sm position-relative shadow-sm" data-bs-toggle="modal" data-bs-target="#cartModal">
+                    <i class="bi bi-cart-fill me-1"></i> <span class="d-none d-sm-inline">Keranjang</span>
+                    <span id="cart-count-badge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger border border-light" style="display: none;">
+                        0
+                    </span>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <section class="about-hero">
+        <div class="container">
+            <span class="text-uppercase fw-bold text-primary-custom ls-2">Cerita Kami</span>
+            <h1 class="display-3 fw-bold mt-2 mb-4">Memanggang Kebahagiaan<br>Sejak 2018</h1>
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <p class="text-muted fs-5">Di Bite Bakery, kami percaya bahwa roti bukan sekadar makanan, tapi sebuah bahasa cinta yang menyatukan orang-orang di meja makan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container-fluid p-0 mb-5">
+        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=1920&h=600&fit=crop" class="img-fluid w-100 object-fit-cover" style="height: 500px;" alt="Suasana Dapur">
+    </div>
+
+    <section class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 mb-4 mb-md-0">
+                    <img src="https://images.unsplash.com/photo-1556910103-1c02745a30bf?q=80&w=800&h=1000&fit=crop" alt="Founder" class="history-img">
+                </div>
+                <div class="col-md-6 ps-md-5">
+                    <h2 class="fw-bold mb-4">Berawal dari Dapur Kecil di Malang</h2>
+                    <p class="text-muted mb-3">Semuanya bermula ketika Dian, pendiri kami, merasa kesulitan menemukan roti sourdough yang otentik namun terjangkau di kotanya. Berbekal resep nenek dan semangat belajar otodidak, ia mulai bereksperimen di dapur mungil berukuran 3x3 meter.</p>
+                    <p class="text-muted mb-3">Awalnya hanya melayani pesanan tetangga dan teman dekat. Namun, aroma roti hangat yang khas dan tekstur yang sempurna membuat kabar tentang Bite Bakery menyebar dengan cepat dari mulut ke mulut.</p>
+                    <p class="text-muted mb-4">Kini, kami telah berkembang menjadi tim yang terdiri dari 15 pembuat roti berbakat, namun prinsip kami tetap sama: <strong>Kualitas di atas kuantitas.</strong></p>
+                    
+                    <div class="row mt-5">
+                        <div class="col-4">
+                            <h3 class="fw-bold text-primary-custom">5+</h3>
+                            <p class="small text-muted text-uppercase fw-bold">Tahun Berjalan</p>
+                        </div>
+                        <div class="col-4">
+                            <h3 class="fw-bold text-primary-custom">50+</h3>
+                            <p class="small text-muted text-uppercase fw-bold">Resep Asli</p>
+                        </div>
+                        <div class="col-4">
+                            <h3 class="fw-bold text-primary-custom">2</h3>
+                            <p class="small text-muted text-uppercase fw-bold">Cabang Toko</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Filosofi Dapur Kami</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="p-4 border border-light rounded h-100 text-center shadow-sm">
+                        <i class="bi bi-heart-pulse fs-1 text-primary-custom mb-3"></i>
+                        <h4 class="fw-bold">Bahan Alami</h4>
+                        <p class="text-muted">Tanpa pengawet, tanpa pelembut buatan. Hanya tepung, air, ragi alami, dan waktu yang cukup untuk fermentasi sempurna.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 border border-light rounded h-100 text-center shadow-sm">
+                        <i class="bi bi-people fs-1 text-primary-custom mb-3"></i>
+                        <h4 class="fw-bold">Komunitas Lokal</h4>
+                        <p class="text-muted">Kami bangga menggunakan bahan baku dari petani lokal, mulai dari biji kopi, buah-buahan, hingga susu segar.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 border border-light rounded h-100 text-center shadow-sm">
+                        <i class="bi bi-recycle fs-1 text-primary-custom mb-3"></i>
+                        <h4 class="fw-bold">Zero Waste</h4>
+                        <p class="text-muted">Roti yang tidak terjual hari ini tidak dibuang, melainkan disumbangkan ke panti asuhan dan bank makanan setempat.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="quote-banner text-center mt-5">
+        <i class="bi bi-quote quote-icon"></i>
+        <div class="container position-relative z-2">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <h3 class="fst-italic fw-light mb-4">"Roti yang baik membutuhkan kesabaran. Kami tidak pernah memburu waktu, karena rasa terbaik datang dari proses yang dihargai."</h3>
+                    <h6 class="fw-bold text-uppercase letter-spacing-2">— Dian, Founder</h6>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 mb-5">
+        <div class="container">
+            <div class="text-center mb-5 mt-5">
+                <span class="text-primary-custom fw-bold text-uppercase">Keluarga Bite Bakery</span>
+                <h2 class="fw-bold mt-2">Bertemu Para Ahli Roti</h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-md-4 col-lg-3 mb-4">
+                    <div class="team-card">
+                        <div class="team-img-box">
+                            <img src="https://images.unsplash.com/photo-1583332130317-deba4da00630?q=80&w=400&h=400&fit=crop" alt="Dian">
+                        </div>
+                        <h5 class="fw-bold mb-1">Dian</h5>
+                        <p class="text-primary-custom small fw-bold mb-2">FOUNDER & HEAD BAKER</p>
+                        <p class="text-muted small">Pencinta sourdough dan otak di balik resep rahasia kami.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3 mb-4">
+                    <div class="team-card">
+                        <div class="team-img-box">
+                            <img src="https://images.unsplash.com/photo-1556910103-1c02745a30bf?q=80&w=400&h=400&fit=crop" alt="Rudi">
+                        </div>
+                        <h5 class="fw-bold mb-1">Rudi</h5>
+                        <p class="text-primary-custom small fw-bold mb-2">PASTRY CHEF</p>
+                        <p class="text-muted small">Ahli dalam membuat lapisan croissant yang renyah dan sempurna.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3 mb-4">
+                    <div class="team-card">
+                        <div class="team-img-box">
+                            <img src="https://images.unsplash.com/photo-1595273670150-bd0c3c392e46?q=80&w=400&h=400&fit=crop" alt="Siti">
+                        </div>
+                        <h5 class="fw-bold mb-1">Siti</h5>
+                        <p class="text-primary-custom small fw-bold mb-2">CAKE ARTIST</p>
+                        <p class="text-muted small">Seniman yang mengubah kue menjadi karya seni visual yang indah.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  <footer>
+        <div class="container text-center">
+            <div class="mb-4">
+                 <i class="bi bi-egg-fried fs-1 text-white-50"></i>
+            </div>
+            <ul class="nav justify-content-center border-top border-white border-opacity-25 pt-4">
+                <li class="nav-item"><a href="#home" class="nav-link text-white small">Beranda</a></li>
+                <li class="nav-item"><a href="products.html" class="nav-link text-white small">Menu</a></li>
+                <li class="nav-item"><a href="#" class="nav-link text-white small">Lokasi</a></li>
+                <li class="nav-item"><a href="#" class="nav-link text-white small">Kontak</a></li>
+                <li class="nav-item"><a href="#blog" class="nav-link text-white small">Blog</a></li>
+            </ul>
+            <p class="mt-4 small text-white-50">&copy; 2023 Bite Bakery Inc. Hak cipta dilindungi.</p>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

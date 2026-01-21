@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog & Berita - Bite Bakery</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <style>
+        /* --- STYLE DASAR --- */
+        :root {
+            --color-primary: #C85A3D; 
+            --color-secondary: #DDB6AD; 
+            --color-bg: #F0EBE4; 
+            --color-dark: #2A2C2D; 
+            --grid-line: rgba(0,0,0,0.05);
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-dark);
+            background-image: 
+                linear-gradient(var(--grid-line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+            background-size: 80px 80px;
+        }
+
+        /* Utility Classes */
+        .text-primary-custom { color: var(--color-primary) !important; }
+        .bg-primary-custom { background-color: var(--color-primary) !important; color: white; }
+        .btn-dark-custom {
+            background-color: var(--color-dark);
+            color: white; padding: 10px 30px; border-radius: 0;
+            text-transform: uppercase; font-size: 0.8rem; transition: 0.3s;
+        }
+        .btn-dark-custom:hover { background-color: black; color: white; }
+        
+        .btn-wa-custom {
+            background-color: #25D366; border: none; color: white;
+            padding: 10px 20px; border-radius: 0; text-transform: uppercase;
+            font-size: 0.8rem; font-weight: 700; transition: all 0.3s;
+        }
+        .btn-wa-custom:hover {
+            background-color: #128C7E; color: white; transform: translateY(-2px);
+        }
+
+        /* Navbar */
+        .navbar { border-bottom: 1px solid rgba(0,0,0,0.1); background-color: var(--color-bg); }
+        .navbar-brand { background-color: var(--color-primary); color: white !important; padding: 5px 10px; font-weight: bold; }
+        
+        /* SEARCH BOX STYLES */
+        .search-box input { border: 1px solid #ddd; padding: 10px; border-radius: 0; }
+        .search-box button { border-radius: 0; }
+        
+        /* Mobile Search Order */
+        .mobile-search-container { display: none; margin-bottom: 30px; }
+        @media (max-width: 991px) {
+            .mobile-search-container { display: block; }
+            .sidebar-search { display: none; } /* Hide sidebar search on mobile */
+        }
+
+        /* Blog Card */
+        .blog-card {
+            background-color: white; border: none; transition: 0.3s; height: 100%;
+            border-radius: 10px; overflow: hidden;
+        }
+        .blog-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .blog-img-box { height: 220px; overflow: hidden; }
+        .blog-img-box img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .blog-card:hover .blog-img-box img { transform: scale(1.1); }
+        
+        .blog-title a { text-decoration: none; color: var(--color-dark); transition: 0.3s; }
+        .blog-title a:hover { color: var(--color-primary); }
+        
+        .blog-link {
+            text-decoration: none; color: var(--color-dark); font-weight: 700; font-size: 0.9rem;
+            border-bottom: 2px solid var(--color-primary); padding-bottom: 2px; transition: 0.3s;
+        }
+        .blog-link:hover { color: var(--color-primary); }
+
+        /* Featured Post */
+        .featured-card { border: none; background: transparent; overflow: hidden; margin-bottom: 50px; }
+        .featured-img-box { height: 400px; overflow: hidden; border-radius: 15px; position: relative; }
+        .featured-img-box img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .featured-card:hover .featured-img-box img { transform: scale(1.05); }
+
+        /* Sidebar */
+        .widget-title {
+            font-weight: 800; margin-bottom: 20px; padding-bottom: 10px;
+            border-bottom: 2px solid var(--color-primary); display: inline-block;
+        }
+
+        /* Footer */
+        footer { background-color: var(--color-primary); color: white; padding: 50px 0 20px; }
+        .page-link { cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">BAKE</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav text-uppercase small fw-bold">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">Produk</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Galeri</a></li>
+                    
+                    <li class="nav-item"><a class="nav-link text-primary-custom" href="blog.html">Blog</a></li>
+                </ul>
+            </div>
+            <div class="d-flex">
+                <a href="products.html" class="btn btn-dark-custom btn-sm">Belanja</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-5 mt-5">
+        <div class="container pt-4 text-center">
+            <span class="text-uppercase fw-bold text-primary-custom ls-2">Jurnal Kami</span>
+            <h1 class="display-4 fw-bold mt-2">Cerita dari Dapur</h1>
+            <p class="text-muted" style="max-width: 600px; margin: 0 auto;">
+                Temukan tips memanggang, resep rahasia, dan berita terbaru seputar dunia roti dan kue artisan.
+            </p>
+        </div>
+    </section>
+
+    <section class="pb-5">
+        <div class="container">
+            
+            <div class="mobile-search-container">
+                <div class="input-group search-box">
+                    <input type="text" class="form-control" id="search-input-mobile" placeholder="Cari artikel...">
+                    <button class="btn btn-dark-custom" type="button" onclick="searchBlogMobile()"><i class="bi bi-search"></i></button>
+                </div>
+            </div>
+
+            <div class="row">
+                
+                <div class="col-lg-8">
+                    
+                    <div class="card featured-card">
+                        <div class="featured-img-box">
+                            <a href="article-sourdough.html">
+                                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=800&h=400&fit=crop" alt="Roti Sourdough">
+                            </a>
+                            <span class="badge bg-primary-custom position-absolute top-0 start-0 m-3 p-2">Terpopuler</span>
+                        </div>
+                        <div class="featured-content">
+                            <div class="text-primary-custom fw-bold small text-uppercase mb-2">Tips & Trik • 20 Oktober 2023</div>
+                            <h2 class="fw-bold mb-3"><a href="article-sourdough.html" class="text-decoration-none text-dark">Panduan Lengkap Merawat Sourdough Starter di Rumah</a></h2>
+                            <p class="text-muted mb-4">Membuat roti sourdough sendiri di rumah bisa menakutkan bagi pemula. Namun dengan panduan yang tepat, Anda bisa menghasilkan roti sekelas artisan bakery.</p>
+                            <a href="article-sourdough.html" class="btn btn-outline-dark rounded-0 px-4">Baca Selengkapnya</a>
+                        </div>
+                    </div>
+
+                    <div class="row g-4" id="blog-posts-container">
+                        </div>
+
+                    <div class="mt-5">
+                        <nav aria-label="Page navigation">
+                            <ul class="pagination justify-content-center" id="pagination-container"></ul>
+                        </nav>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 mt-5 mt-lg-0">
+                    <div class="ps-lg-4">
+                        
+                        <div class="mb-5 sidebar-search">
+                            <h5 class="widget-title">Cari Artikel</h5>
+                            <div class="input-group search-box">
+                                <input type="text" class="form-control" id="search-input" placeholder="Ketik kata kunci...">
+                                <button class="btn btn-dark-custom" type="button" onclick="searchBlog()"><i class="bi bi-search"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="bg-light p-4 rounded-3 text-center border border-2 border-white shadow-sm">
+                            <i class="bi bi-whatsapp fs-1 text-success mb-3"></i>
+                            <h5 class="fw-bold">Komunitas Baking</h5>
+                            <p class="text-muted small mb-4">Bergabunglah dengan grup WhatsApp kami untuk mendapatkan resep eksklusif dan info promo terbaru setiap minggu!</p>
+                            <button onclick="window.open('https://wa.me/628123456789', '_blank')" class="btn btn-wa-custom w-100">
+                                <i class="bi bi-chat-text me-2"></i> Gabung Grup WA
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container text-center">
+            <div class="mb-4">
+                 <i class="bi bi-egg-fried fs-1 text-white-50"></i>
+            </div>
+            <ul class="nav justify-content-center border-top border-white border-opacity-25 pt-4">
+                <li class="nav-item"><a href="index.html" class="nav-link text-white small">Beranda</a></li>
+                <li class="nav-item"><a href="products.html" class="nav-link text-white small">Menu</a></li>
+                <li class="nav-item"><a href="#" class="nav-link text-white small">Lokasi</a></li>
+                <li class="nav-item"><a href="#" class="nav-link text-white small">Kontak</a></li>
+                <li class="nav-item"><a href="blog.html" class="nav-link text-white small">Blog</a></li>
+            </ul>
+            <p class="mt-4 small text-white-50">&copy; 2023 Bite Bakery Inc. Hak cipta dilindungi.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // --- DATA BLOG (Link ke halaman terpisah) ---
+        const allPosts = [
+            {
+                id: 1,
+                title: "Rahasia Donat Kentang Super Lembut",
+                category: "Resep",
+                date: "12 Oktober",
+                img: "https://images.unsplash.com/photo-1550617931-e17a7b70dce2?q=80&w=600&h=400&fit=crop",
+                desc: "Teknik proofing ganda adalah kunci donat yang ringan seperti awan.",
+                link: "article-sourdough.html" 
+            },
+            {
+                id: 2,
+                title: "Seni Memadukan Kopi dan Pastry",
+                category: "Gaya Hidup",
+                date: "25 Sep",
+                img: "https://images.unsplash.com/photo-1517433670267-08bbd4be890f?q=80&w=600&h=400&fit=crop",
+                desc: "Panduan singkat memilih biji kopi yang cocok untuk croissant mentega.",
+                link: "article-sourdough.html"
+            },
+            {
+                id: 3,
+                title: "Tren Dekorasi Kue Minimalis 2024",
+                category: "Tren",
+                date: "10 Sep",
+                img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=600&h=400&fit=crop",
+                desc: "Mengapa desain 'Naked Cake' dan Korean Style semakin diminati?",
+                link: "article-sourdough.html"
+            },
+            {
+                id: 4,
+                title: "Sehari di Dapur Bite Bakery",
+                category: "Gaya Hidup",
+                date: "01 Sep",
+                img: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?q=80&w=600&h=400&fit=crop",
+                desc: "Intip kesibukan tim kami mempersiapkan ratusan roti setiap subuh.",
+                link: "article-sourdough.html"
+            },
+            {
+                id: 5,
+                title: "Tips Menyimpan Roti Agar Awet",
+                category: "Tips",
+                date: "28 Agt",
+                img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=600&h=400&fit=crop",
+                desc: "Jangan simpan di kulkas! Begini cara menyimpan roti artisan yang benar.",
+                link: "article-sourdough.html"
+            }
+        ];
+
+        // --- PAGINATION LOGIC ---
+        const itemsPerPage = 4;
+        let currentPage = 1;
+        let searchQuery = '';
+
+        function renderPosts() {
+            const container = document.getElementById('blog-posts-container');
+            container.innerHTML = '';
+
+            let filteredPosts = allPosts.filter(post => {
+                return post.title.toLowerCase().includes(searchQuery.toLowerCase());
+            });
+
+            const totalPages = Math.ceil(filteredPosts.length / itemsPerPage);
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const paginatedPosts = filteredPosts.slice(startIndex, endIndex);
+
+            if (paginatedPosts.length === 0) {
+                container.innerHTML = '<div class="col-12 text-center py-5"><p class="text-muted">Tidak ada artikel ditemukan.</p></div>';
+            } else {
+                paginatedPosts.forEach(post => {
+                    const html = `
+                        <div class="col-md-6 fade-in">
+                            <div class="card blog-card">
+                                <div class="blog-img-box">
+                                    <a href="${post.link}">
+                                        <img src="${post.img}" alt="${post.title}">
+                                    </a>
+                                </div>
+                                <div class="card-body p-4">
+                                    <div class="blog-meta">${post.category} • ${post.date}</div>
+                                    <h5 class="blog-title">
+                                        <a href="${post.link}">${post.title}</a>
+                                    </h5>
+                                    <p class="card-text text-muted small">${post.desc}</p>
+                                    <a href="${post.link}" class="blog-link">Baca Selengkapnya</a>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    container.innerHTML += html;
+                });
+            }
+            renderPagination(totalPages);
+        }
+
+        function renderPagination(totalPages) {
+            const container = document.getElementById('pagination-container');
+            container.innerHTML = '';
+            if (totalPages <= 1) return;
+
+            container.innerHTML += `<li class="page-item ${currentPage === 1 ? 'disabled' : ''}"><a class="page-link text-dark" onclick="changePage(${currentPage - 1})">Sebelumnya</a></li>`;
+            
+            for (let i = 1; i <= totalPages; i++) {
+                container.innerHTML += `<li class="page-item ${currentPage === i ? 'active' : ''}"><a class="page-link ${currentPage === i ? 'bg-primary-custom border-0 text-white' : 'text-dark'}" onclick="changePage(${i})">${i}</a></li>`;
+            }
+            
+            container.innerHTML += `<li class="page-item ${currentPage === totalPages ? 'disabled' : ''}"><a class="page-link text-dark" onclick="changePage(${currentPage + 1})">Selanjutnya</a></li>`;
+        }
+
+        function changePage(page) {
+            currentPage = page;
+            renderPosts();
+            document.getElementById('blog-posts-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function searchBlog() {
+            searchQuery = document.getElementById('search-input').value;
+            currentPage = 1;
+            renderPosts();
+        }
+        
+        function searchBlogMobile() {
+            searchQuery = document.getElementById('search-input-mobile').value;
+            currentPage = 1;
+            renderPosts();
+        }
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => { renderPosts(); });
+    </script>
+</body>
+</html>

@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Panduan Lengkap Membuat Roti Sourdough untuk Pemula Anti Gagal - Bite Bakery</title>
+    <meta name="description" content="Pelajari cara membuat roti sourdough dari nol. Panduan langkah demi langkah merawat starter ragi alami hingga proses pemanggangan yang menghasilkan kulit renyah sempurna.">
+    <meta name="keywords" content="resep sourdough, cara membuat sourdough, ragi alami, roti artisan, bite bakery blog">
+    <meta name="author" content="Dian - Head Baker">
+    <meta name="robots" content="index, follow">
+    
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://bitebakery.com/blog/cara-membuat-sourdough">
+    <meta property="og:title" content="Panduan Lengkap Membuat Roti Sourdough untuk Pemula">
+    <meta property="og:description" content="Rahasia dapur artisan kami bongkar di sini. Simak tips fermentasi 24 jam.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=1200&h=630&fit=crop">
+
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Panduan Lengkap Membuat Roti Sourdough untuk Pemula">
+    <meta property="twitter:image" content="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=1200&h=630&fit=crop">
+
+    <link rel="icon" type="image/png" href="https://placehold.co/32x32/C85A3D/white?text=B">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Panduan Lengkap Membuat Roti Sourdough untuk Pemula",
+      "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff",
+      "author": {
+        "@type": "Person",
+        "name": "Dian"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Bite Bakery",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitebakery.com/logo.png"
+        }
+      },
+      "datePublished": "2023-10-20",
+      "description": "Panduan lengkap langkah demi langkah membuat roti sourdough artisan di rumah."
+    }
+    </script>
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": "Berapa lama waktu yang dibutuhkan untuk membuat Sourdough?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Secara total prosesnya memakan waktu sekitar 24 hingga 36 jam, namun waktu aktif (hands-on) hanya sekitar 30-45 menit."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Mengapa adonan saya tidak mengembang?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Kemungkinan besar starter ragi Anda belum cukup kuat atau suhu ruangan terlalu dingin saat proses fermentasi."
+        }
+      }]
+    }
+    </script>
+
+    <style>
+        :root {
+            --color-primary: #C85A3D; 
+            --color-secondary: #DDB6AD;
+            --color-bg: #F0EBE4;
+            --color-dark: #2A2C2D;
+            --grid-line: rgba(0,0,0,0.05);
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-dark);
+            background-image: 
+                linear-gradient(var(--grid-line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+            background-size: 80px 80px;
+        }
+
+        /* --- Global Styles --- */
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        a:hover { color: var(--color-primary); }
+        
+        .btn-primary-custom {
+            background-color: var(--color-primary); border: none; color: white;
+            padding: 10px 25px; border-radius: 0; text-transform: uppercase;
+            font-size: 0.8rem; letter-spacing: 1px; font-weight: 700;
+        }
+        .btn-primary-custom:hover { background-color: #a8462e; color: white; }
+
+        /* Navbar & Floating UI (Persisted) */
+        .navbar { border-bottom: 1px solid rgba(0,0,0,0.1); background-color: var(--color-bg); padding: 15px 0; }
+        .navbar-brand { background-color: var(--color-primary); color: white !important; padding: 5px 10px; font-weight: bold; }
+        
+        .btn-wa-custom {
+            background-color: #25D366; border: none; color: white; padding: 8px 20px;
+            border-radius: 50px; font-weight: 700; font-size: 0.85rem;
+        }
+        .btn-wa-custom:hover { background-color: #128C7E; color: white; }
+
+        .floating-container { position: fixed; bottom: 30px; right: 30px; z-index: 1000; display: flex; flex-direction: column; gap: 15px; align-items: center; }
+        .float-btn {
+            width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 24px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); color: white; cursor: pointer; transition: 0.3s; border: none;
+        }
+        .float-wa { background-color: #25D366; animation: pulse 2s infinite; }
+        .float-top { background-color: var(--color-primary); display: none; }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
+
+        /* --- ARTICLE STYLES --- */
+        .breadcrumb-item a { color: var(--color-primary); }
+        .breadcrumb-item.active { color: var(--color-dark); }
+
+        .article-container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        
+        h1.article-title { font-weight: 800; line-height: 1.3; font-size: 2.5rem; }
+        .article-meta { font-size: 0.9rem; color: #6c757d; }
+        
+        .main-image { width: 100%; height: auto; border-radius: 10px; margin-bottom: 20px; }
+        .img-caption { font-size: 0.85rem; color: #6c757d; text-align: center; margin-top: 10px; font-style: italic; }
+
+        /* TOC Styling */
+        .toc-container {
+            background-color: #f8f9fa;
+            border-left: 4px solid var(--color-primary);
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        .toc-header {
+            font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+        }
+        .toc-list { list-style: none; padding-left: 0; margin-top: 15px; display: none; }
+        .toc-list.show { display: block; }
+        .toc-list li { margin-bottom: 8px; }
+        .toc-list li a { color: var(--color-dark); font-size: 0.95rem; text-decoration: none; }
+        .toc-list li a:hover { color: var(--color-primary); text-decoration: underline; }
+        .toc-list .toc-h3 { margin-left: 20px; font-size: 0.9rem; border-left: 2px solid #ddd; padding-left: 10px; }
+
+        /* Content Typography */
+        .article-content { font-size: 1.1rem; line-height: 1.8; color: #333; }
+        .article-content h2 { font-weight: 800; margin-top: 40px; margin-bottom: 20px; font-size: 1.8rem; }
+        .article-content h3 { font-weight: 700; margin-top: 30px; margin-bottom: 15px; font-size: 1.4rem; color: #444; }
+        .article-content p { margin-bottom: 20px; }
+
+        /* Blockquote */
+        blockquote {
+            border-left: 5px solid var(--color-primary);
+            background: #fff5f2;
+            padding: 20px 30px;
+            margin: 30px 0;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: #555;
+            border-radius: 0 10px 10px 0;
+        }
+
+        /* Read Also Box */
+        .read-also {
+            border: 2px dashed #ddd;
+            padding: 15px;
+            margin: 30px 0;
+            border-radius: 10px;
+            background-color: #fff;
+        }
+        .read-also strong { color: var(--color-primary); text-transform: uppercase; margin-right: 10px; }
+
+        /* Promo Banner */
+        .promo-banner {
+            position: relative;
+            margin: 40px 0;
+            border-radius: 15px;
+            overflow: hidden;
+            text-align: center;
+            color: white;
+        }
+        .promo-banner img { width: 100%; height: 250px; object-fit: cover; filter: brightness(0.6); }
+        .promo-content {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 80%;
+        }
+
+        /* Author Bio */
+        .author-box {
+            background-color: #f9f9f9; padding: 30px; border-radius: 15px; margin-top: 50px;
+            display: flex; align-items: center; gap: 20px;
+        }
+        .author-img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; }
+
+        /* Related Articles */
+        .related-card img { height: 200px; object-fit: cover; }
+        
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .article-container { padding: 20px; }
+            h1.article-title { font-size: 1.8rem; }
+            .author-box { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNavbar">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">BAKE</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav text-uppercase small fw-bold">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">Produk</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                </ul>
+            </div>
+            <div class="d-flex">
+                <button onclick="window.open('https://wa.me/628123456789', '_blank')" class="btn btn-wa-custom btn-sm shadow-sm">
+                    <i class="bi bi-whatsapp me-1"></i> Chat Kami
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="floating-container">
+        <button onclick="scrollToTop()" id="btnBackToTop" class="float-btn float-top" title="Kembali ke Atas"><i class="bi bi-arrow-up"></i></button>
+        <a href="https://wa.me/628123456789" target="_blank" class="float-btn float-wa" title="Chat via WhatsApp"><i class="bi bi-whatsapp"></i></a>
+    </div>
+
+    <div class="container mt-5 pt-5">
+        
+        <nav aria-label="breadcrumb" class="mt-4 mb-4">
+            <ol class="breadcrumb small fw-bold">
+                <li class="breadcrumb-item"><a href="index.html">Beranda</a></li>
+                <li class="breadcrumb-item"><a href="blog.html">Blog</a></li>
+                <li class="breadcrumb-item"><a href="#">Tips & Trik</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Panduan Sourdough</li>
+            </ol>
+        </nav>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <article class="article-container">
+                    
+                    <header class="mb-4">
+                        <span class="badge bg-primary-custom mb-2">TIPS & TRIK</span>
+                        <h1 class="article-title mb-3">Panduan Lengkap Membuat Roti Sourdough untuk Pemula Anti Gagal</h1>
+                        <div class="article-meta d-flex align-items-center gap-3">
+                            <span><i class="bi bi-person-circle me-1"></i> Oleh <strong>Dian</strong></span>
+                            <span><i class="bi bi-calendar3 me-1"></i> 20 Oktober 2023</span>
+                            <span><i class="bi bi-clock me-1"></i> 7 Menit Baca</span>
+                        </div>
+                    </header>
+
+                    <figure>
+                        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=1200&h=600&fit=crop" alt="Roti Sourdough Segar" class="main-image shadow-sm" loading="lazy">
+                        <figcaption class="img-caption">Hasil akhir roti sourdough dengan kulit renyah dan bagian dalam yang lembut berongga.</figcaption>
+                    </figure>
+
+                    <div class="toc-container">
+                        <div class="toc-header" onclick="toggleToc()">
+                            <span><i class="bi bi-list-ul me-2"></i> Daftar Isi</span>
+                            <i class="bi bi-chevron-down" id="toc-icon"></i>
+                        </div>
+                        <ul class="toc-list" id="toc-content">
+                            </ul>
+                    </div>
+
+                    <div class="article-content" id="article-body">
+                        
+                        <p>Membuat roti <strong>sourdough</strong> seringkali dianggap sebagai "puncak" dari seni pembuatan roti rumahan. Berbeda dengan roti komersial yang menggunakan ragi instan, sourdough mengandalkan <em>wild yeast</em> (ragi liar) dan bakteri asam laktat yang dibiakkan secara alami dari tepung dan air. Hasilnya? Roti dengan kompleksitas rasa yang kaya, sedikit asam, kulit (crust) yang tebal dan renyah, serta bagian dalam (crumb) yang kenyal dan berongga cantik.</p>
+
+                        <p>Banyak pemula merasa terintimidasi dengan prosesnya yang memakan waktu berhari-hari. Namun, percayalah, 90% dari waktu tersebut adalah waktu tunggu (fermentasi). Usaha aktif Anda sebenarnya sangat minim. Dalam panduan ini, kami akan membongkar rahasia dapur <strong>Bite Bakery</strong> agar Anda bisa sukses membuat sourdough pertama Anda.</p>
+
+                        <h2 id="apa-itu-sourdough">Apa Sebenarnya Sourdough Itu?</h2>
+                        <p>Sourdough bukanlah jenis rasa, melainkan sebuah metode. Ini adalah cara tertua dalam membuat roti, sudah ada sejak zaman Mesir Kuno. Kuncinya ada pada <strong>Starter</strong>—campuran tepung dan air yang telah difermentasi hingga menghidupkan koloni ragi alami.</p>
+                        
+                        <div class="read-also">
+                            <i class="bi bi-link-45deg fs-4 align-middle"></i> 
+                            <strong>Baca Juga:</strong> <a href="blog.html">5 Kesalahan Umum Saat Memberi Makan Starter Sourdough</a>
+                        </div>
+
+                        <p>Ragi alami ini bekerja lebih lambat daripada ragi instan. Proses fermentasi yang lambat inilah yang memecah gluten dan zat antinutrisi (phytic acid) dalam gandum, membuat roti sourdough <strong>lebih mudah dicerna</strong> oleh perut, bahkan bagi mereka yang sensitif terhadap gluten ringan.</p>
+
+                        <h2 id="bahan-alat">Bahan dan Alat yang Diperlukan</h2>
+                        <p>Kecantikan sourdough terletak pada kesederhanaannya. Anda tidak butuh mesin mixer mahal. Berikut adalah "senjata" yang Anda butuhkan:</p>
+                        
+                        <h3>Bahan Utama:</h3>
+                        <ul>
+                            <li><strong>Tepung Protein Tinggi (Bread Flour):</strong> 400 gram. Wajib untuk membentuk struktur gluten yang kuat.</li>
+                            <li><strong>Tepung Gandum Utuh (Whole Wheat):</strong> 100 gram. Memberikan rasa nutty dan nutrisi ekstra bagi ragi.</li>
+                            <li><strong>Air:</strong> 350 gram (suhu ruang).</li>
+                            <li><strong>Garam Laut:</strong> 10 gram.</li>
+                            <li><strong>Starter Aktif:</strong> 100 gram (Pastikan sudah <em>doubling</em> atau naik 2x lipat setelah diberi makan).</li>
+                        </ul>
+
+                        <h2 id="langkah-pembuatan">Langkah Demi Langkah Pembuatan</h2>
+                        
+                        <h3 id="step-1">Tahap 1: Autolyse</h3>
+                        <p>Campurkan tepung dan air saja. Aduk asal rata hingga tidak ada tepung kering. Tutup dengan kain basah dan diamkan selama 1-2 jam. Proses ini membiarkan tepung menyerap air sepenuhnya dan gluten mulai terbentuk secara alami tanpa diuleni.</p>
+
+                        <blockquote>
+                            "Kesabaran adalah bahan rahasia terpenting dalam membuat sourdough. Jangan pernah memburu waktu fermentasi, biarkan ragi bekerja sesuai jadwalnya sendiri."
+                        </blockquote>
+
+                        <h3 id="step-2">Tahap 2: Menambahkan Starter & Garam</h3>
+                        <p>Masukkan starter aktif ke dalam adonan, aduk rata dengan teknik <em>pinching</em> (mencubit-cubit adonan). Diamkan 30 menit, lalu tambahkan garam dan sedikit air cadangan jika perlu. Aduk hingga rata.</p>
+
+                        <div class="promo-banner">
+                            <img src="https://images.unsplash.com/photo-1556910103-1c02745a30bf?q=80&w=800&fit=crop" alt="Promo Kelas Baking">
+                            <div class="promo-content">
+                                <h3 class="fw-bold">Ingin Belajar Langsung dengan Chef Dian?</h3>
+                                <p class="mb-4">Ikuti kelas privat baking online kami. Slot terbatas!</p>
+                                <button onclick="window.open('https://wa.me/628123456789?text=Halo%20Admin,%20saya%20tertarik%20info%20kelas%20baking', '_blank')" class="btn btn-wa-custom btn-lg shadow">
+                                    <i class="bi bi-whatsapp me-2"></i> Daftar via WA
+                                </button>
+                            </div>
+                        </div>
+
+                        <h3 id="step-3">Tahap 3: Stretch and Fold</h3>
+                        <p>Alih-alih menguleni (kneading) yang melelahkan, kita menggunakan teknik lipat (Stretch and Fold). Basahi tangan Anda, tarik satu sisi adonan ke atas hingga merenggang, lalu lipat ke tengah. Putar mangkuk, ulangi 4 sisi. Lakukan ini setiap 30 menit sebanyak 4-6 kali set selama masa <em>Bulk Fermentation</em>.</p>
+
+                        <figure class="my-4">
+                            <img src="https://images.unsplash.com/photo-1586444248902-2f64eddc13df?q=80&w=800&h=400&fit=crop" class="img-fluid rounded w-100" alt="Proses Folding Adonan" loading="lazy">
+                            <figcaption class="img-caption">Teknik Stretch and Fold membantu memperkuat struktur gluten.</figcaption>
+                        </figure>
+
+                        <div class="read-also">
+                            <i class="bi bi-link-45deg fs-4 align-middle"></i> 
+                            <strong>Baca Juga:</strong> <a href="products.html">Lihat Menu Roti Sourdough Siap Santap Kami</a>
+                        </div>
+
+                        <h2 id="pemanggangan">Proses Pemanggangan (Baking)</h2>
+                        <p>Setelah adonan difermentasi semalaman di kulkas (Cold Proof), panaskan oven dan Dutch Oven (panci besi cor) hingga suhu 250°C selama 1 jam. Keluarkan adonan dingin, taburi tepung, dan buat sayatan (scoring) menggunakan silet agar uap bisa keluar.</p>
+                        <p>Panggang tertutup selama 20 menit untuk menjaga uap (ini kunci kulit renyah!). Lalu buka tutup panci, turunkan suhu ke 230°C, dan panggang lagi 20-25 menit hingga warna cokelat keemasan yang dalam.</p>
+
+                        <h2 id="kesimpulan">Kesimpulan</h2>
+                        <p>Membuat sourdough adalah perpaduan sains dan seni. Kegagalan di percobaan pertama adalah hal wajar. Perhatikan suhu dapur Anda, kekuatan starter, dan konsistensi tepung. Dengan latihan, Anda akan bisa "membaca" adonan Anda.</p>
+                        <p>Selamat mencoba, dan semoga dapur Anda segera dipenuhi aroma roti hangat yang menenangkan!</p>
+
+                        <div class="mt-5">
+                            <h3 class="fw-bold mb-4"><i class="bi bi-question-circle me-2"></i> Pertanyaan Umum (FAQ)</h3>
+                            <div class="accordion" id="faqAccordion">
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                            Berapa lama starter sourdough bisa bertahan?
+                                        </button>
+                                    </h2>
+                                    <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            Selamanya! Asalkan Anda rutin memberinya makan (tepung & air). Starter tertua di dunia bahkan berusia lebih dari 100 tahun.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                            Bisakah mengganti Dutch Oven dengan loyang biasa?
+                                        </button>
+                                    </h2>
+                                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            Bisa, namun Anda perlu menciptakan uap manual dengan menaruh loyang berisi air panas di rak bawah oven saat memanggang agar kulit roti tetap renyah.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="author-box">
+                        <img src="https://images.unsplash.com/photo-1583332130317-deba4da00630?q=80&w=200&h=200&fit=crop" alt="Dian" class="author-img border border-3 border-white shadow">
+                        <div>
+                            <h5 class="fw-bold mb-1">Dian</h5>
+                            <p class="text-primary-custom small fw-bold mb-2">HEAD BAKER & PENDIRI</p>
+                            <p class="text-muted small mb-0">Memulai perjalanan sourdough sejak 2018. Percaya bahwa roti yang baik membutuhkan waktu, cinta, dan tepung berkualitas. Sering berbagi tips baking di Instagram @BiteBakery.</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-top">
+                        <p class="fw-bold mb-3 text-center">Bagikan Artikel Ini:</p>
+                        <div class="d-flex justify-content-center gap-2">
+                            <button onclick="shareToWA()" class="btn btn-success rounded-pill px-4 btn-sm"><i class="bi bi-whatsapp me-2"></i> WhatsApp</button>
+                            <button onclick="shareToFB()" class="btn btn-primary rounded-pill px-4 btn-sm"><i class="bi bi-facebook me-2"></i> Facebook</button>
+                            <button onclick="copyLink()" class="btn btn-secondary rounded-pill px-4 btn-sm"><i class="bi bi-link-45deg me-2"></i> Salin Link</button>
+                        </div>
+                    </div>
+
+                </article>
+
+                <section class="mt-5 pt-4">
+                    <h3 class="fw-bold mb-4 ps-2 border-start border-4 border-primary-custom">Artikel Terkait</h3>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="card border-0 shadow-sm h-100 related-card">
+                                <img src="https://images.unsplash.com/photo-1612203985729-70726954388c?q=80&w=600&fit=crop" class="card-img-top" alt="Brownies">
+                                <div class="card-body">
+                                    <h5 class="fw-bold card-title">Tips Membuat Brownies Shiny Crust</h5>
+                                    <p class="card-text text-muted small">Ingin brownies dengan lapisan atas yang retak mengkilap? Ini rahasianya.</p>
+                                    <a href="blog.html" class="text-primary-custom fw-bold small text-decoration-none">BACA SELENGKAPNYA <i class="bi bi-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border-0 shadow-sm h-100 related-card">
+                                <img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?q=80&w=600&fit=crop" class="card-img-top" alt="Kopi">
+                                <div class="card-body">
+                                    <h5 class="fw-bold card-title">5 Kopi Lokal Terbaik untuk Teman Roti</h5>
+                                    <p class="card-text text-muted small">Rekomendasi biji kopi nusantara yang pas diseduh pagi hari bersama roti tawar.</p>
+                                    <a href="blog.html" class="text-primary-custom fw-bold small text-decoration-none">BACA SELENGKAPNYA <i class="bi bi-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+
+    <footer class="mt-5">
+        <div class="container text-center">
+            <div class="mb-4">
+                 <i class="bi bi-egg-fried fs-1 text-white-50"></i>
+            </div>
+            <ul class="nav justify-content-center border-top border-white border-opacity-25 pt-4">
+                <li class="nav-item"><a href="index.html" class="nav-link text-white small">Beranda</a></li>
+                <li class="nav-item"><a href="products.html" class="nav-link text-white small">Menu</a></li>
+                <li class="nav-item"><a href="#" class="nav-link text-white small">Lokasi</a></li>
+                <li class="nav-item"><a href="#" class="nav-link text-white small">Kontak</a></li>
+                <li class="nav-item"><a href="blog.html" class="nav-link text-white small">Blog</a></li>
+            </ul>
+            <p class="mt-4 small text-white-50">&copy; 2023 Bite Bakery Inc. Hak cipta dilindungi.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // --- 1. TOC GENERATOR (Auto read H2 & H3) ---
+        document.addEventListener("DOMContentLoaded", function() {
+            const articleBody = document.getElementById('article-body');
+            const tocList = document.getElementById('toc-content');
+            const headings = articleBody.querySelectorAll('h2, h3');
+
+            headings.forEach((heading, index) => {
+                // Buat ID jika belum ada
+                if (!heading.id) {
+                    heading.id = 'heading-' + index;
+                }
+
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = '#' + heading.id;
+                a.textContent = heading.textContent;
+                
+                // Indentasi untuk H3
+                if (heading.tagName === 'H3') {
+                    li.classList.add('toc-h3');
+                }
+
+                // Smooth scroll saat klik TOC
+                a.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.getElementById(heading.id).scrollIntoView({ behavior: 'smooth' });
+                });
+
+                li.appendChild(a);
+                tocList.appendChild(li);
+            });
+        });
+
+        // --- 2. TOGGLE TOC ---
+        function toggleToc() {
+            const list = document.getElementById('toc-content');
+            const icon = document.getElementById('toc-icon');
+            list.classList.toggle('show');
+            
+            if (list.classList.contains('show')) {
+                icon.classList.remove('bi-chevron-down');
+                icon.classList.add('bi-chevron-up');
+            } else {
+                icon.classList.remove('bi-chevron-up');
+                icon.classList.add('bi-chevron-down');
+            }
+        }
+
+        // --- 3. SHARE FUNCTIONS ---
+        const pageUrl = encodeURIComponent(window.location.href);
+        const pageTitle = encodeURIComponent(document.title);
+
+        function shareToWA() {
+            window.open(`https://wa.me/?text=${pageTitle}%0A${pageUrl}`, '_blank');
+        }
+
+        function shareToFB() {
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${pageUrl}`, '_blank');
+        }
+
+        function copyLink() {
+            navigator.clipboard.writeText(window.location.href);
+            alert("Link artikel berhasil disalin!");
+        }
+
+        // --- 4. SCROLL TO TOP LOGIC ---
+        const btnTop = document.getElementById('btnBackToTop');
+        window.onscroll = function() {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btnTop.style.display = "flex";
+            } else {
+                btnTop.style.display = "none";
+            }
+        };
+        function scrollToTop() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu & Produk - Bite Bakery</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <style>
+        /* --- STYLE KONSISTEN --- */
+        :root {
+            --color-primary: #C85A3D; /* Terracotta */
+            --color-secondary: #DDB6AD; /* Dusty Pink */
+            --color-bg: #F0EBE4; /* Cream */
+            --color-dark: #2A2C2D; /* Dark Charcoal */
+            --grid-line: rgba(0,0,0,0.05);
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-dark);
+            background-image: 
+                linear-gradient(var(--grid-line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+            background-size: 80px 80px;
+        }
+
+        /* Utility Classes */
+        .text-primary-custom { color: var(--color-primary) !important; }
+        .bg-primary-custom { background-color: var(--color-primary) !important; color: white; }
+        
+        .btn-dark-custom {
+            background-color: var(--color-dark);
+            color: white;
+            padding: 10px 30px;
+            border-radius: 0;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            transition: 0.3s;
+        }
+        .btn-dark-custom:hover { background-color: black; color: white; }
+        
+        /* Tombol WA Khusus */
+        .btn-wa-custom {
+            background-color: #25D366; /* Warna Hijau WA */
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 0;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+        .btn-wa-custom:hover {
+            background-color: #128C7E;
+            color: white;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary-custom {
+            background-color: var(--color-primary);
+            border: none; color: white; padding: 10px 20px;
+            border-radius: 0; text-transform: uppercase;
+            font-size: 0.8rem; font-weight: 700; transition: all 0.3s;
+        }
+        .btn-primary-custom:hover { background-color: #a8462e; color: white; }
+
+        /* Navbar */
+        .navbar { border-bottom: 1px solid rgba(0,0,0,0.1); background-color: var(--color-bg); }
+        .navbar-brand { background-color: var(--color-primary); color: white !important; padding: 5px 10px; font-weight: bold; }
+
+        /* --- STYLE KHUSUS HALAMAN PRODUK --- */
+        .page-header { padding: 120px 0 60px; text-align: center; }
+
+        /* Search & Filter Bar */
+        .search-bar-container {
+            background: white; padding: 20px; border-radius: 50px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05); max-width: 800px; margin: 0 auto 50px;
+        }
+        .search-input { border: none; background: transparent; padding: 10px; width: 100%; }
+        .search-input:focus { outline: none; }
+        
+        .category-btn {
+            border: 1px solid #ddd; background: white; color: var(--color-dark);
+            padding: 8px 20px; border-radius: 20px; font-size: 0.9rem; margin: 5px; transition: 0.3s;
+        }
+        .category-btn:hover, .category-btn.active {
+            background-color: var(--color-primary); color: white; border-color: var(--color-primary);
+        }
+
+        /* Product Card */
+        .product-card-full {
+            background: white; border: none; transition: transform 0.3s; height: 100%;
+            position: relative; overflow: hidden;
+        }
+        .product-card-full:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .product-badge {
+            position: absolute; top: 10px; left: 10px; background-color: var(--color-secondary);
+            color: white; padding: 5px 10px; font-size: 0.7rem; font-weight: bold; text-transform: uppercase; z-index: 2;
+        }
+        .product-img-box {
+            height: 250px; overflow: hidden; background-color: #E8DCD9; position: relative;
+        }
+        .product-img-box img {
+            width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s;
+        }
+        .product-card-full:hover .product-img-box img { transform: scale(1.1); }
+        
+        .quick-view-overlay {
+            position: absolute; bottom: -50px; left: 0; width: 100%; text-align: center; transition: bottom 0.3s;
+        }
+        .product-card-full:hover .quick-view-overlay { bottom: 20px; }
+
+        footer { background-color: var(--color-primary); color: white; padding: 50px 0 20px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">BAKE</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav text-uppercase small fw-bold">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link text-primary-custom" href="products.html">Produk</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Galeri</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#reviews">Ulasan</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                </ul>
+            </div>
+            <div class="d-flex">
+                <button onclick="orderViaWA('Tanya Produk')" class="btn btn-wa-custom btn-sm rounded-pill shadow-sm">
+                    <i class="bi bi-whatsapp me-1"></i> Chat Kami
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <span class="text-uppercase fw-bold text-primary-custom ls-2">Menu Kami</span>
+            <h1 class="display-4 fw-bold mt-2">Temukan Favorit Anda</h1>
+        </div>
+    </section>
+
+    <div class="container">
+       
+
+        <div class="text-center mb-5" id="categoryFilters">
+            <button class="category-btn active" onclick="filterCategory('all')">Semua</button>
+            <button class="category-btn" onclick="filterCategory('roti')">Roti Artisan</button>
+            <button class="category-btn" onclick="filterCategory('kue')">Kue & Tart</button>
+            <button class="category-btn" onclick="filterCategory('pastry')">Pastry</button>
+            <button class="category-btn" onclick="filterCategory('minuman')">Minuman</button>
+        </div>
+    </div>
+
+    <section class="pb-5">
+        <div class="container">
+            <div class="row g-4" id="productsContainer">
+                
+                <div class="col-md-6 col-lg-3 product-item" data-category="roti" data-name="Sourdough Bread">
+                    <div class="card product-card-full">
+                        <div class="product-badge">Best Seller</div>
+                        <div class="product-img-box">
+                            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=400&h=400&fit=crop" alt="Sourdough">
+                            <div class="quick-view-overlay">
+                                <button class="btn btn-light rounded-pill shadow-sm btn-sm" onclick="showDetail('Sourdough Klasik', '25.000', 'Roti sourdough fermentasi 24 jam dengan kulit renyah dan tekstur dalam yang lembut.', 'https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=400&h=400&fit=crop')">Lihat Detail</button>
+                            </div>
+                        </div>
+                        <div class="card-body text-center">
+                            <h6 class="fw-bold mb-1">Sourdough Klasik</h6>
+                            <div class="text-warning small mb-2">★★★★★</div>
+                            <h5 class="text-primary-custom fw-bold">Rp 25.000</h5>
+                            <button class="btn btn-wa-custom w-100 mt-2" onclick="orderViaWA('Sourdough Klasik')">
+                                <i class="bi bi-whatsapp me-2"></i> Pesan via WA
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3 product-item" data-category="kue" data-name="Red Velvet Cake">
+                    <div class="card product-card-full">
+                        <div class="product-img-box">
+                            <img src="https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?q=80&w=400&h=400&fit=crop" alt="Cake">
+                            <div class="quick-view-overlay">
+                                <button class="btn btn-light rounded-pill shadow-sm btn-sm" onclick="showDetail('Red Velvet Slice', '35.000', 'Potongan kue red velvet lembut dengan frosting keju krim yang melimpah.', 'https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?q=80&w=400&h=400&fit=crop')">Lihat Detail</button>
+                            </div>
+                        </div>
+                        <div class="card-body text-center">
+                            <h6 class="fw-bold mb-1">Red Velvet Slice</h6>
+                            <div class="text-warning small mb-2">★★★★☆</div>
+                            <h5 class="text-primary-custom fw-bold">Rp 35.000</h5>
+                            <button class="btn btn-wa-custom w-100 mt-2" onclick="orderViaWA('Red Velvet Slice')">
+                                <i class="bi bi-whatsapp me-2"></i> Pesan via WA
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3 product-item" data-category="pastry" data-name="Croissant Butter">
+                    <div class="card product-card-full">
+                        <div class="product-badge bg-primary-custom">Baru</div>
+                        <div class="product-img-box">
+                            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=400&h=400&fit=crop" alt="Croissant">
+                            <div class="quick-view-overlay">
+                                <button class="btn btn-light rounded-pill shadow-sm btn-sm" onclick="showDetail('Butter Croissant', '18.000', 'Croissant mentega Prancis asli dengan lapisan yang renyah dan bagian dalam yang lembut.', 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=400&h=400&fit=crop')">Lihat Detail</button>
+                            </div>
+                        </div>
+                        <div class="card-body text-center">
+                            <h6 class="fw-bold mb-1">Butter Croissant</h6>
+                            <div class="text-warning small mb-2">★★★★★</div>
+                            <h5 class="text-primary-custom fw-bold">Rp 18.000</h5>
+                            <button class="btn btn-wa-custom w-100 mt-2" onclick="orderViaWA('Butter Croissant')">
+                                <i class="bi bi-whatsapp me-2"></i> Pesan via WA
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3 product-item" data-category="minuman" data-name="Iced Latte">
+                    <div class="card product-card-full">
+                        <div class="product-img-box">
+                            <img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?q=80&w=400&h=400&fit=crop" alt="Latte">
+                            <div class="quick-view-overlay">
+                                <button class="btn btn-light rounded-pill shadow-sm btn-sm" onclick="showDetail('Iced Coffee Latte', '22.000', 'Espresso house blend kami dicampur dengan susu segar dan es.', 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?q=80&w=400&h=400&fit=crop')">Lihat Detail</button>
+                            </div>
+                        </div>
+                        <div class="card-body text-center">
+                            <h6 class="fw-bold mb-1">Iced Coffee Latte</h6>
+                            <div class="text-warning small mb-2">★★★★☆</div>
+                            <h5 class="text-primary-custom fw-bold">Rp 22.000</h5>
+                            <button class="btn btn-wa-custom w-100 mt-2" onclick="orderViaWA('Iced Coffee Latte')">
+                                <i class="bi bi-whatsapp me-2"></i> Pesan via WA
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3 product-item" data-category="kue" data-name="Choco Cookies">
+                    <div class="card product-card-full">
+                        <div class="product-img-box">
+                            <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?q=80&w=400&h=400&fit=crop" alt="Cookies">
+                            <div class="quick-view-overlay">
+                                <button class="btn btn-light rounded-pill shadow-sm btn-sm" onclick="showDetail('Soft Choco Cookie', '15.000', 'Kukis cokelat lumer dengan potongan dark chocolate premium.', 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?q=80&w=400&h=400&fit=crop')">Lihat Detail</button>
+                            </div>
+                        </div>
+                        <div class="card-body text-center">
+                            <h6 class="fw-bold mb-1">Soft Choco Cookie</h6>
+                            <div class="text-warning small mb-2">★★★★★</div>
+                            <h5 class="text-primary-custom fw-bold">Rp 15.000</h5>
+                            <button class="btn btn-wa-custom w-100 mt-2" onclick="orderViaWA('Soft Choco Cookie')">
+                                <i class="bi bi-whatsapp me-2"></i> Pesan via WA
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3 product-item" data-category="roti" data-name="Baguette">
+                    <div class="card product-card-full">
+                        <div class="product-img-box">
+                            <img src="https://images.unsplash.com/photo-1597079910443-60c43fc4f752?q=80&w=400&h=400&fit=crop" alt="Baguette">
+                            <div class="quick-view-overlay">
+                                <button class="btn btn-light rounded-pill shadow-sm btn-sm" onclick="showDetail('French Baguette', '20.000', 'Roti tongkat khas Prancis, cocok untuk teman sup atau sandwich.', 'https://images.unsplash.com/photo-1597079910443-60c43fc4f752?q=80&w=400&h=400&fit=crop')">Lihat Detail</button>
+                            </div>
+                        </div>
+                        <div class="card-body text-center">
+                            <h6 class="fw-bold mb-1">French Baguette</h6>
+                            <div class="text-warning small mb-2">★★★★☆</div>
+                            <h5 class="text-primary-custom fw-bold">Rp 20.000</h5>
+                            <button class="btn btn-wa-custom w-100 mt-2" onclick="orderViaWA('French Baguette')">
+                                <i class="bi bi-whatsapp me-2"></i> Pesan via WA
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                 <div class="col-md-6 col-lg-3 product-item" data-category="pastry" data-name="Donat">
+                    <div class="card product-card-full">
+                        <div class="product-img-box">
+                            <img src="https://images.unsplash.com/photo-1551024601-564d6e67e211?q=80&w=400&h=400&fit=crop" alt="Donuts">
+                            <div class="quick-view-overlay">
+                                <button class="btn btn-light rounded-pill shadow-sm btn-sm" onclick="showDetail('Donat Gula Klasik', '10.000', 'Donat kentang super lembut dengan taburan gula halus.', 'https://images.unsplash.com/photo-1551024601-564d6e67e211?q=80&w=400&h=400&fit=crop')">Lihat Detail</button>
+                            </div>
+                        </div>
+                        <div class="card-body text-center">
+                            <h6 class="fw-bold mb-1">Donat Gula Klasik</h6>
+                            <div class="text-warning small mb-2">★★★★★</div>
+                            <h5 class="text-primary-custom fw-bold">Rp 10.000</h5>
+                            <button class="btn btn-wa-custom w-100 mt-2" onclick="orderViaWA('Donat Gula Klasik')">
+                                <i class="bi bi-whatsapp me-2"></i> Pesan via WA
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                 <div class="col-md-6 col-lg-3 product-item" data-category="minuman" data-name="Matcha">
+                    <div class="card product-card-full">
+                        <div class="product-img-box">
+                            <img src="https://images.unsplash.com/photo-1515823662972-da6a2e4d3002?q=80&w=400&h=400&fit=crop" alt="Matcha">
+                            <div class="quick-view-overlay">
+                                <button class="btn btn-light rounded-pill shadow-sm btn-sm" onclick="showDetail('Matcha Latte', '24.000', 'Teh hijau Jepang premium dicampur susu creamy.', 'https://images.unsplash.com/photo-1515823662972-da6a2e4d3002?q=80&w=400&h=400&fit=crop')">Lihat Detail</button>
+                            </div>
+                        </div>
+                        <div class="card-body text-center">
+                            <h6 class="fw-bold mb-1">Matcha Latte</h6>
+                            <div class="text-warning small mb-2">★★★★☆</div>
+                            <h5 class="text-primary-custom fw-bold">Rp 24.000</h5>
+                            <button class="btn btn-wa-custom w-100 mt-2" onclick="orderViaWA('Matcha Latte')">
+                                <i class="bi bi-whatsapp me-2"></i> Pesan via WA
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container text-center">
+            <div class="mb-4">
+                 <i class="bi bi-egg-fried fs-1 text-white-50"></i>
+            </div>
+            <ul class="nav justify-content-center border-top border-white border-opacity-25 pt-4">
+                <li class="nav-item"><a href="index.html" class="nav-link text-white small">Beranda</a></li>
+                <li class="nav-item"><a href="products.html" class="nav-link text-white small">Menu</a></li>
+                <li class="nav-item"><a href="#" class="nav-link text-white small">Lokasi</a></li>
+                <li class="nav-item"><a href="#" class="nav-link text-white small">Kontak</a></li>
+                <li class="nav-item"><a href="index.html#blog" class="nav-link text-white small">Blog</a></li>
+            </ul>
+            <p class="mt-4 small text-white-50">&copy; 2023 Bite Bakery Inc. Hak cipta dilindungi.</p>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 border-0">
+                <div class="modal-body p-0">
+                    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 z-2 bg-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <img id="modal-img" src="" class="img-fluid w-100 rounded-top-4" style="height: 250px; object-fit: cover;" alt="Product">
+                    <div class="p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h4 class="fw-bold mb-0" id="modal-title">Nama Produk</h4>
+                            <span class="text-primary-custom fs-5 fw-bold" id="modal-price">Rp 0</span>
+                        </div>
+                        <p class="text-muted" id="modal-desc">Deskripsi produk...</p>
+                        <hr>
+                        <div class="d-grid">
+                            <button class="btn btn-wa-custom" onclick="orderFromModal()">
+                                <i class="bi bi-whatsapp me-2"></i> Pesan via WhatsApp
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // --- 1. FILTER & SEARCH ---
+        function filterCategory(category) {
+            const items = document.querySelectorAll('.product-item');
+            const btns = document.querySelectorAll('.category-btn');
+            
+            // Active Button State
+            btns.forEach(btn => {
+                if (btn.innerText.toLowerCase().includes(category) || (category === 'all' && btn.innerText === 'Semua')) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function filterProducts() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const items = document.querySelectorAll('.product-item');
+
+            items.forEach(item => {
+                const name = item.getAttribute('data-name').toLowerCase();
+                if (name.includes(input)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+        // Enable search on Enter key
+        document.getElementById('searchInput').addEventListener('keyup', filterProducts);
+
+
+        // --- 2. PRODUCT DETAIL MODAL ---
+        let currentProductName = ""; // Menyimpan nama produk yang sedang dibuka di modal
+
+        function showDetail(title, price, desc, img) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-price').innerText = 'Rp ' + price;
+            document.getElementById('modal-desc').innerText = desc;
+            document.getElementById('modal-img').src = img;
+            
+            currentProductName = title; // Simpan nama untuk tombol WA di modal
+
+            const productModal = new bootstrap.Modal(document.getElementById('productModal'));
+            productModal.show();
+        }
+
+        function orderFromModal() {
+            orderViaWA(currentProductName);
+        }
+
+
+        // --- 3. WHATSAPP FUNCTIONALITY ---
+        function orderViaWA(productName) {
+            // GANTI NOMOR DI BAWAH INI DENGAN NOMOR WA ANDA
+            const phoneNumber = "628123456789"; 
+            
+            const message = `Halo Bite Bakery, saya ingin memesan ${productName}. Apakah masih tersedia?`;
+            
+            // Membuka link WA di tab baru
+            const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
